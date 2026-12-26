@@ -1,0 +1,17 @@
+Representasi,Model (k=2),Dimensi,n_cluster_val,Params,Waktu fold-1 (dtk),Status
+Rep A: Selected 7D (M3),K-Means,7,2,14,0.028,OK
+Rep A: Selected 7D (M3),Bisecting K-Means,7,2,14,0.023,OK
+Rep A: Selected 7D (M3),BIRCH,7,2,12390,0.244,OK
+Rep A: Selected 7D (M3),Bayesian GMM diag,7,2,32,0.47,OK
+Rep B1: PCA Ortogonal (>=80%),K-Means,5,2,10,0.023,OK
+Rep B1: PCA Ortogonal (>=80%),Bisecting K-Means,5,2,10,0.02,OK
+Rep B1: PCA Ortogonal (>=80%),BIRCH,5,2,6565,0.118,OK
+Rep B1: PCA Ortogonal (>=80%),Bayesian GMM diag,5,2,24,0.607,OK
+Rep B2: L2-Normalized (Cosine),K-Means,7,2,14,0.021,OK
+Rep B2: L2-Normalized (Cosine),Bisecting K-Means,7,2,14,0.015,OK
+Rep B2: L2-Normalized (Cosine),BIRCH,7,2,9996,0.213,OK
+Rep B2: L2-Normalized (Cosine),Bayesian GMM diag,7,2,32,0.805,OK
+Rep B3: NMF Factors (4D),K-Means,4,2,8,0.016,OK
+Rep B3: NMF Factors (4D),Bisecting K-Means,4,2,8,0.012,OK
+Rep B3: NMF Factors (4D),BIRCH,4,2,1588,0.081,OK
+Rep B3: NMF Factors (4D),Bayesian GMM diag,4,2,20,0.587,OK

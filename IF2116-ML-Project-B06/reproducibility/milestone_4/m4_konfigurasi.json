@@ -1,0 +1,88 @@
+{
+  "milestone": "Milestone 4 (Pertemuan 11) — Advanced Model Development and Domain-Specific Representation",
+  "catatan_non_text": "Dataset tabular numerik (bukan teks); NLP konvensional tidak diterapkan. Konsep Pertemuan 11 diadaptasi melalui PCA Ortogonal, L2-Normalized (Cosine), dan NMF non-negatif.",
+  "versi_pustaka": {
+    "python": "3.12.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "seaborn": "0.13.2"
+  },
+  "data": {
+    "baris_mentah": 4341,
+    "baris_bersih": 4313,
+    "n_train": 3450,
+    "n_test_tidak_dipakai": 863,
+    "split_beku": "baseline_split_istat.csv (run_ML.zip)",
+    "fold_beku": "baseline_folds_istat.csv (run_ML.zip)"
+  },
+  "basis_fitur_m3": [
+    "tc",
+    "msw_pc",
+    "sor",
+    "organic",
+    "paper",
+    "glass",
+    "other"
+  ],
+  "representasi_diuji": {
+    "Rep A: Selected 7D (M3)": "orig_7d",
+    "Rep B1: PCA Ortogonal (>=80%)": "pca_80",
+    "Rep B2: L2-Normalized (Cosine)": "l2_norm",
+    "Rep B3: NMF Factors (4D)": "nmf_4d"
+  },
+  "representasi_terbaik_exp_B1": {
+    "nama": "Rep B1: PCA Ortogonal (>=80%)",
+    "mode": "pca_80"
+  },
+  "model_diuji": [
+    "K-Means (Acuan M3)",
+    "Bisecting K-Means",
+    "BIRCH",
+    "Bayesian GMM diag"
+  ],
+  "rentang_k": [
+    2,
+    3
+  ],
+  "parameter_m4": {
+    "pca_var_target": 0.8,
+    "nmf_n_komponen": 4,
+    "birch_rel_threshold": 0.2,
+    "birch_branching_factor": 50,
+    "bgmm_n_init": 5,
+    "bgmm_max_iter": 300
+  },
+  "aturan_keputusan": {
+    "ambang_selisih_silhouette": 0.02,
+    "ambang_ARI_subsampel": 0.8,
+    "syarat_ukuran_min_persen": 5.0,
+    "ambang_AMI_artefak": 0.05
+  },
+  "hipotesis_m4": {
+    "H7": "dikuatkan",
+    "H8": "dikuatkan sebagian (naik tipis <0,02)",
+    "H9": "dikuatkan sebagian"
+  },
+  "rekomendasi_finalis_P12": {
+    "grup": "Exp B1: Rep Baru + KM",
+    "model": "K-Means (k=2)",
+    "representasi": "Rep B1: PCA Ortogonal (>=80%)",
+    "n_dimensi": 5.0,
+    "n_params": 10,
+    "silhouette_cv": 0.2496,
+    "sil_ref_7d_cv": 0.2309,
+    "davies_bouldin_cv": 1.5864,
+    "ari_subsampel": 0.9654
+  },
+  "pembanding_k3_P12": {
+    "grup": "Exp A: Previous Best",
+    "model": "K-Means (k=3)",
+    "representasi": "Rep A: Selected 7D (M3)",
+    "silhouette_cv": 0.1943,
+    "sil_ref_7d_cv": 0.1943,
+    "ari_subsampel": 0.98
+  }
+}

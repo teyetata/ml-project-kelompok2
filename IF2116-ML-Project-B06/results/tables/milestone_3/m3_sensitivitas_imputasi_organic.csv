@@ -1,0 +1,4 @@
+Model,N non-imputasi,N dibuang (imputasi organic),ARI (model penuh vs tanpa imputasi),Silhouette train (tanpa imputasi)
+Baseline: K-Means (k=3),3062,388,0.9231660883696217,0.15867314664408252
+K-Means (k=2),3062,388,0.842560742097357,0.1966462543929537
+Kandidat 4b: GMM diag (k=2),3062,388,0.9229244099701142,0.18877445978498059

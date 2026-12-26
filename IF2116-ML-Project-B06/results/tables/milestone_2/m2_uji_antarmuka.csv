@@ -1,0 +1,5 @@
+model,n_latih,n_validasi,jumlah cluster (validasi),% noise,silhouette (fold 1),predict_proba OK,kunci ekstra
+GMM tied (k=3),2760,690,3,0.0,0.09538588611816669,ya,"BIC (latih, per sampel), log-likelihood validasi (per sampel), konvergen (EM), iterasi EM, posterior maks (median), posterior maks (P10)"
+GMM diag (k=3),2760,690,3,0.0,0.12021046512419199,ya,"BIC (latih, per sampel), log-likelihood validasi (per sampel), konvergen (EM), iterasi EM, posterior maks (median), posterior maks (P10)"
+GMM spherical (k=3),2760,690,3,0.0,0.11602135158980617,ya,"BIC (latih, per sampel), log-likelihood validasi (per sampel), konvergen (EM), iterasi EM, posterior maks (median), posterior maks (P10)"
+HDBSCAN (konfigurasi acuan),2760,690,0,100.0,,-,silhouette (noise = kelompok sendiri)

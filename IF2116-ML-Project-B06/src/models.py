@@ -198,33 +198,36 @@ MODEL_K = {"K-Means": KMeansKontrol, "GMM": GMMKandidat, "Agglomerative (Ward)":
 SEED_MODEL = (KMeansKontrol, GMMKandidat)
 
 
+# ===========================================================================
+# Milestone 2-5 (notebooks/06_advanced_experiments.ipynb)
 # ---------------------------------------------------------------------------
-# Milestone 2: Kandidat model tambahan (GMMTerkendala dan HDBSCANKandidat)
-# (disalin dari Bagian 8.2–8.3 ML_final_M2_M3_M4_M5_rev_run.ipynb tanpa mengubah inti kode)
-# ---------------------------------------------------------------------------
+# Isi dipindahkan dari sel notebook tanpa mengubah logikanya.
+# ===========================================================================
 
 import warnings
-import sklearn
-from sklearn.cluster import BisectingKMeans, Birch
+
+from sklearn.cluster import HDBSCAN, Birch, BisectingKMeans
 from sklearn.decomposition import PCA
 from sklearn.mixture import BayesianGaussianMixture
 
-try:
-    from sklearn.cluster import HDBSCAN
-except ImportError as e:
-    raise ImportError(
-        "sklearn.cluster.HDBSCAN membutuhkan scikit-learn >= 1.3. "
-        f"Versi terpasang: {sklearn.__version__}. Jalankan: pip install -U scikit-learn"
-    ) from e
+# Konstanta bawaan kelas, sama dengan nilai di notebook (ditetapkan sebelum eksekusi)
+MAX_ITER_BAWAAN = 100
+HDB_ACUAN = {"min_cluster_size": 140, "min_samples": 22, "metode": "eom"}
+BIRCH_REL_THRESH_M4 = 0.20
+BIRCH_BRANCHING_M4 = 50
+BGMM_N_INIT_M4 = 5
+BGMM_MAX_ITER_M4 = 300
+FITUR11 = ["tc", "cres", "csor", "msw_pc", "sor", "organic", "paper", "glass", "plastic", "metal", "other"]
+FITUR7 = ["tc", "msw_pc", "sor", "organic", "paper", "glass", "other"]
+FINALIS = {"F1": dict(nama="K-Means, 11 fitur (M1)", jenis="kmeans", fitur=FITUR11, pca=None),
+           "F2": dict(nama="GMM diag, 11 fitur (M2)", jenis="gmm", fitur=FITUR11, pca=None),
+           "F3": dict(nama="K-Means, 7 fitur (M3)", jenis="kmeans", fitur=FITUR7, pca=None),
+           "F4": dict(nama="K-Means, PCA dari 7 fitur (M4)", jenis="kmeans", fitur=FITUR7, pca=0.80)}
 
-# Konstanta Milestone 2 (Tabel 3.4, 4.2, 4.4; ditetapkan sebelum eksekusi)
-TIPE_KOV = ["tied", "diag", "spherical"]                  # Kandidat 4
-MAX_ITER_BAWAAN = 100                                     # bawaan sklearn, dipertahankan
-MAX_ITER_SENSITIVITAS = 500                               # hanya bila EM tidak konvergen (Tabel 3.4 butir 8)
-HDB_MIN_CLUSTER = [70, 140, 280]                          # ~2,5%, 5%, 10% dari 2.760 baris latih per fold
-HDB_MIN_SAMPLES = [D_FITUR, 2 * D_FITUR, 4 * D_FITUR]     # 11, 22, 44
-HDB_METODE = ["eom", "leaf"]
-HDB_ACUAN = {"min_cluster_size": 140, "min_samples": 22, "metode": "eom"}   # konfigurasi acuan (T1)
+
+def buat_gmm_diag(k: int, n_init: int = N_INIT, random_state: int = SEED) -> GaussianMixture:
+    """GMM kovarians diagonal (finalis F2), belum di-fit."""
+    return GaussianMixture(n_components=k, covariance_type="diag", n_init=n_init, random_state=random_state)
 
 
 class GMMTerkendala:
@@ -279,48 +282,7 @@ class HDBSCANKandidat:
         return {"silhouette (noise = kelompok sendiri)": silhouette_score(np.asarray(X_val), lab) if ok else np.nan}
 
 
-SEED_MODEL_M2 = SEED_MODEL + (GMMTerkendala,)
-
-# Model kandidat terpilih dari Milestone 1 & Milestone 2 untuk eksperimen P10 (Milestone 3)
-MODEL_P10 = {
-    "Baseline: K-Means (k=3)":     (KMeansKontrol,  {"k": K_BASELINE}),
-    "K-Means (k=2)":               (KMeansKontrol,  {"k": 2}),
-    "Kandidat 4b: GMM diag (k=2)": (GMMTerkendala,  {"k": 2, "covariance_type": "diag"}),
-}
-
-
-def hitung_n_params_m3(model, d):
-    '''Menghitung jumlah parameter bebas model untuk analisis kompleksitas lintas dimensi fitur d.'''
-    if isinstance(model, KMeansKontrol):
-        return int(model.k * d)
-    if isinstance(model, GMMTerkendala):
-        mean_p = model.k * d
-        weight_p = model.k - 1
-        if model.covariance_type == "full":
-            cov_p = model.k * d * (d + 1) // 2
-        elif model.covariance_type == "tied":
-            cov_p = d * (d + 1) // 2
-        elif model.covariance_type == "diag":
-            cov_p = model.k * d
-        elif model.covariance_type == "spherical":
-            cov_p = model.k
-        else:
-            raise ValueError(model.covariance_type)
-        return int(mean_p + cov_p + weight_p)
-    return np.nan
-
-
-# ---------------------------------------------------------------------------
-# Milestone 4: Tiga kelas model clustering lanjutan (P11)
-# (disalin dari Bagian 21.1 ML_final_M2_M3_M4_M5_rev_run.ipynb tanpa mengubah inti kode)
-# ---------------------------------------------------------------------------
-
-BIRCH_REL_THRESH_M4 = 0.20           # threshold relatif BIRCH (proporsional terhadap skala median jarak fold latih)
-BIRCH_BRANCHING_M4  = 50
-BGMM_N_INIT_M4      = 5
-BGMM_MAX_ITER_M4    = 300
-
-
+# ======================= 2) Tiga Kelas Model Clustering Lanjutan (P11) =======================
 class BisectingKMeansKandidat:
     '''Model Lanjutan 1: Bisecting K-Means (divisive hierarchical-centroid clustering).'''
     def __init__(self, k=2, seed=None, n_init=N_INIT):
@@ -403,47 +365,9 @@ class BayesianGMMKandidat:
         }
 
 
-SEED_MODEL_M4 = (KMeansKontrol, BisectingKMeansKandidat, BayesianGMMKandidat)
-
-MODEL_LANJUTAN_M4 = {
-    "Bisecting K-Means": BisectingKMeansKandidat,
-    "BIRCH":             BirchKandidat,
-    "Bayesian GMM diag": BayesianGMMKandidat,
-}
-
-
-def hitung_n_params_m4(model, d):
-    '''Menghitung estimasi jumlah parameter bebas model untuk analisis kompleksitas (Pertanyaan 4 M4).'''
-    if isinstance(model, (KMeansKontrol, BisectingKMeansKandidat)):
-        return int(model.k * d)
-    if isinstance(model, BirchKandidat):
-        # CF-tree subclusters (subcluster_centers_) + k centroid klaster global
-        return int((getattr(model, "n_subclusters_", model.k) + model.k) * d)
-    if isinstance(model, BayesianGMMKandidat):
-        # Mean (k*d) + varians diag (k*d) + parameter konsentrasi bobot Dirichlet (2*k)
-        return int(2 * model.k * d + 2 * model.k)
-    return np.nan
-
-
-# ---------------------------------------------------------------------------
-# Milestone 5: Kelas Finalis (F1-F4)
-# (disalin dari Bagian M5.2 ML_final_M2_M3_M4_M5_rev_run.ipynb tanpa mengubah inti kode)
-# ---------------------------------------------------------------------------
-
-FITUR11 = ["tc", "cres", "csor", "msw_pc", "sor", "organic", "paper", "glass", "plastic", "metal", "other"]
-FITUR7 = ["tc", "msw_pc", "sor", "organic", "paper", "glass", "other"]
-FINALIS_M5 = {
-    "F1": dict(nama="K-Means, 11 fitur (M1)", jenis="kmeans", fitur=FITUR11, pca=None),
-    "F2": dict(nama="GMM diag, 11 fitur (M2)", jenis="gmm", fitur=FITUR11, pca=None),
-    "F3": dict(nama="K-Means, 7 fitur (M3)", jenis="kmeans", fitur=FITUR7, pca=None),
-    "F4": dict(nama="K-Means, PCA dari 7 fitur (M4)", jenis="kmeans", fitur=FITUR7, pca=0.80),
-}
-
-
 class Finalis:
-    """Satu kelas untuk finalis F1-F4 pada Milestone 5."""
-    def __init__(self, kode, k, fitur=None, pca=None, finalis_cfg=None):
-        s = (FINALIS_M5 if finalis_cfg is None else finalis_cfg)[kode]
+    def __init__(self, kode, k, fitur=None, pca=None):
+        s = FINALIS[kode]
         self.kode, self.k, self.jenis = kode, k, s["jenis"]
         self.fitur = list(fitur or s["fitur"])
         self.n_pca = s["pca"] if pca is None else pca

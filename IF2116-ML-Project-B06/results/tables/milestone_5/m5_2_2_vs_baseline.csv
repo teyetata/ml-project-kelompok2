@@ -1,0 +1,25 @@
+finalis,k,metrik,ruang,fold_lebih_baik,verdik_vs_F1
+F2,2,sil,r11,0,lebih berat
+F2,2,sil,r7,0,lebih berat
+F2,2,neg,r11,0,lebih berat
+F2,2,neg,r7,0,lebih berat
+F3,2,sil,r11,0,lebih berat
+F3,2,sil,r7,5,lebih ringan
+F3,2,neg,r11,0,tidak konsisten
+F3,2,neg,r7,5,lebih ringan
+F4,2,sil,r11,0,lebih berat
+F4,2,sil,r7,5,lebih ringan
+F4,2,neg,r11,0,tidak konsisten
+F4,2,neg,r7,5,lebih ringan
+F2,3,sil,r11,0,lebih berat
+F2,3,sil,r7,0,lebih berat
+F2,3,neg,r11,0,lebih berat
+F2,3,neg,r7,0,lebih berat
+F3,3,sil,r11,2,tidak konsisten
+F3,3,sil,r7,5,lebih ringan
+F3,3,neg,r11,1,tidak konsisten
+F3,3,neg,r7,5,lebih ringan
+F4,3,sil,r11,1,tidak konsisten
+F4,3,sil,r7,5,lebih ringan
+F4,3,neg,r11,1,tidak konsisten
+F4,3,neg,r7,5,lebih ringan

@@ -322,40 +322,23 @@ def plot_profil_terpilih(
     plt.show()
 
 
-
-
 # ===========================================================================
-# Milestone 2 sampai 5 (ML_final_M2_M3_M4_M5_rev_run.ipynb): visualisasi
-# (isi kode visualisasi dipindahkan apa adanya dari notebook; gambar disimpan
-# ke ``save_dir``, mis. ``results/figures/milestone_2/`` s.d. ``milestone_5/``)
+# Milestone 2-5 (notebooks/06_advanced_experiments.ipynb)
+# ---------------------------------------------------------------------------
+# Isi dipindahkan dari sel notebook tanpa mengubah logikanya.
+# Fungsi di bawah membaca/menulis variabel notebook pemanggil (lewat ``global``),
+# jadi HARUS dipanggil lewat ``pakai_konteks(fungsi, globals())``.
+# Peringatan "undefined name" dari editor untuk fungsi-fungsi ini wajar.
 # ===========================================================================
 
-from typing import Any
-from scipy.stats import gaussian_kde
 
-try:
-    from .evaluation import layak_dbscan
-    from .feature_engineering import FITUR_ENG_BARU, FITUR_M3_TERPILIH
-    from .models import K_BASELINE, MODEL_P10, SYARAT_NOISE_MAKS, SYARAT_UKURAN_MIN, TIPE_KOV
-except ImportError:
-    from evaluation import layak_dbscan
-    from feature_engineering import FITUR_ENG_BARU, FITUR_M3_TERPILIH
-    from models import K_BASELINE, MODEL_P10, SYARAT_NOISE_MAKS, SYARAT_UKURAN_MIN, TIPE_KOV
-
-K_UJI_M4 = [2, 3]
+def simpan_gambar(nama):
+    plt.savefig(FIG_DIR / f"m2_{nama}.png", dpi=150, bbox_inches="tight")
 
 
-
-def plot_m2_sapuan_gmm(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M2 Bagian 9.2: grafik sapuan GMM terkendala."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m2_{nama}.png", dpi=150, bbox_inches="tight")
-    CACHE = ctx["CACHE"]
-    SAPUAN = ctx["SAPUAN"]
+def plot_sapuan_gmm_terkendala():
+    """Grafik sapuan k GMM terkendala (EXP-13)."""
+    global warna, gaya_t, titik_full, garis_sapuan, fig, axes
     warna = {"tied": "tab:blue", "diag": "tab:green", "spherical": "tab:red"}
     gaya_t = {"tied": ("o", "-"), "diag": ("s", "--"), "spherical": ("^", ":")}
 
@@ -387,18 +370,11 @@ def plot_m2_sapuan_gmm(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None)
     plt.tight_layout()
     simpan_gambar("sapuan_gmm_terkendala")
     plt.show()
-    return ctx
 
 
-def plot_m2_hdbscan_grid(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M2 Bagian 9.3: grafik % noise vs silhouette grid HDBSCAN."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m2_{nama}.png", dpi=150, bbox_inches="tight")
-    CV_HDB = ctx["CV_HDB"]
+def plot_grid_hdbscan():
+    """Grafik % noise lawan silhouette untuk grid HDBSCAN."""
+    global fig, ax, key, cv, x, y, ok
     # Grafik: hubungan % noise dan silhouette (noise = kelompok sendiri) untuk 18 konfigurasi HDBSCAN
     fig, ax = plt.subplots(figsize=(8, 5.2))
     for key, cv in CV_HDB.items():
@@ -418,21 +394,11 @@ def plot_m2_hdbscan_grid(ctx: Dict[str, Any], save_dir: Optional[PathLike] = Non
     plt.tight_layout()
     simpan_gambar("hdbscan_grid")
     plt.show()
-    return ctx
 
 
-def plot_m2_perbandingan_terpilih(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M2 Bagian 10.1: grafik perbandingan konfigurasi terpilih."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m2_{nama}.png", dpi=150, bbox_inches="tight")
-    CV_ALL = ctx["CV_ALL"]
-    KONFIG_ANALISIS = ctx["KONFIG_ANALISIS"]
-    KONFIG_M1 = ctx["KONFIG_M1"]
-    NAMA_BASE = ctx["NAMA_BASE"]
+def plot_perbandingan_terpilih():
+    """Grafik batang konfigurasi terpilih (Tabel B)."""
+    global fig, axes, nama_list, ax, kol, judul, rata, sd, warna_b
     fig, axes = plt.subplots(1, 3, figsize=(18, 5.5), sharey=True)
     nama_list = list(CV_ALL)[::-1]
     for ax, (kol, judul) in zip(axes, [("silhouette", "Silhouette CV (tinggi = baik)"), ("% sampel silhouette < 0", "% sampel silhouette < 0 (rendah = baik)"),
@@ -448,40 +414,22 @@ def plot_m2_perbandingan_terpilih(ctx: Dict[str, Any], save_dir: Optional[PathLi
     plt.tight_layout()
     simpan_gambar("perbandingan_terpilih")
     plt.show()
-    return ctx
 
 
-def plot_m2_ari_antarmodel(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M2 Bagian 10.2: heatmap ARI antar-partisi (train)."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m2_{nama}.png", dpi=150, bbox_inches="tight")
-    ari_tab = ctx["ari_tab"]
-    nama_ = ctx["nama_"]
+def plot_ari_antarmodel():
+    """Heatmap ARI antar-partisi."""
+    global fig, ax
     fig, ax = plt.subplots(figsize=(1.0 * len(nama_) + 4, 0.8 * len(nama_) + 3))
     sns.heatmap(ari_tab, annot=True, fmt=".2f", cmap="Blues", vmin=0, vmax=1, ax=ax, cbar_kws={"label": "ARI"}, annot_kws={"fontsize": 8})
     ax.set_title("ARI antar-partisi (train)")
     plt.tight_layout()
     simpan_gambar("ari_antarmodel")
     plt.show()
-    return ctx
 
 
-def plot_m2_perbandingan_k234(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M2 Bagian 10.6: grafik perbandingan deskriptif k = 2, 3, 4."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m2_{nama}.png", dpi=150, bbox_inches="tight")
-    AMBANG_ARI_SUBSAMPEL = ctx["AMBANG_ARI_SUBSAMPEL"]
-    DESK = ctx["DESK"]
-    KEL_DESK = ctx["KEL_DESK"]
-    K_DESKRIPTIF = ctx["K_DESKRIPTIF"]
+def plot_perbandingan_k234():
+    """Grafik deskriptif k = 2, 3, 4."""
+    global fig, axes, nama, d, ax, jd
     fig, axes = plt.subplots(1, 3, figsize=(17, 4.8))
     for nama in KEL_DESK:
         d = DESK[DESK["Keluarga"] == nama]
@@ -496,39 +444,11 @@ def plot_m2_perbandingan_k234(ctx: Dict[str, Any], save_dir: Optional[PathLike] 
     plt.tight_layout()
     simpan_gambar("perbandingan_k234")
     plt.show()
-    return ctx
 
 
-def plot_m2_profil_klaster(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M2 Bagian 11.3: heatmap centroid dan proyeksi PCA 2D klaster."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m2_{nama}.png", dpi=150, bbox_inches="tight")
-    NAMA_11 = ctx["NAMA_11"]
-    PROFIL_KLASTER = ctx["PROFIL_KLASTER"]
-    X_train_s = ctx["X_train_s"]
-    lab_semua = ctx["lab_semua"]
-    tampil = [n for n in NAMA_11 if n in PROFIL_KLASTER]
-    if tampil:
-        fig, axes = plt.subplots(1, len(tampil), figsize=(4.8 * len(tampil), 5), sharey=True)
-        axes = np.atleast_1d(axes)
-        for ax, nama in zip(axes, tampil):
-            sns.heatmap(PROFIL_KLASTER[nama]["centroid"].T, cmap="coolwarm", center=0, annot=True, fmt=".1f", ax=ax, cbar=False, annot_kws={"fontsize": 7})
-            ax.set_title(nama, fontsize=8)
-            ax.set_xlabel("cluster")
-        plt.suptitle("Centroid (z-score) tiap cluster", y=1.02)
-        plt.tight_layout()
-        simpan_gambar("profil_centroid")
-        plt.show()
-
-    # Proyeksi PCA (di-fit pada train; hanya untuk menggambar)
-    pca = PCA(n_components=3, random_state=SEED).fit(X_train_s)
-    SKOR_PC = pd.DataFrame(pca.transform(X_train_s), index=X_train_s.index, columns=["PC1", "PC2", "PC3"])
-    ve = pca.explained_variance_ratio_
-    print(f"\nVarians dijelaskan PCA (train): PC1 {ve[0]:.1%}, PC2 {ve[1]:.1%}, PC3 {ve[2]:.1%}")
+def plot_proyeksi_pca_terpilih():
+    """Proyeksi PCA train untuk konfigurasi terpilih."""
+    global fig, axes, ax, nama, lab, noise, c, mm
     if tampil:
         fig, axes = plt.subplots(1, len(tampil), figsize=(4.8 * len(tampil), 4.6), sharex=True, sharey=True)
         axes = np.atleast_1d(axes)
@@ -548,23 +468,32 @@ def plot_m2_profil_klaster(ctx: Dict[str, Any], save_dir: Optional[PathLike] = N
         plt.tight_layout()
         simpan_gambar("proyeksi_pca")
         plt.show()
-    if "SKOR_PC" in locals(): ctx["SKOR_PC"] = SKOR_PC
-    if "pca" in locals(): ctx["pca"] = pca
-    if "ve" in locals(): ctx["ve"] = ve
-    return ctx
 
 
-def plot_m3_feature_analysis(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M3 Bagian 14.2: korelasi, VIF, dan distribusi 11 fitur original."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar_m3(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m3_{nama}.png", dpi=150, bbox_inches="tight")
-    X_train_s = ctx["X_train_s"]
-    pr_tr_m3 = ctx["pr_tr_m3"]
-    vif_orig = ctx["vif_orig"]
+def plot_centroid_terpilih():
+    """Heatmap centroid konfigurasi terpilih."""
+    global tampil, fig, axes, ax, nama
+    tampil = [n for n in NAMA_11 if n in PROFIL_KLASTER]
+    if tampil:
+        fig, axes = plt.subplots(1, len(tampil), figsize=(4.8 * len(tampil), 5), sharey=True)
+        axes = np.atleast_1d(axes)
+        for ax, nama in zip(axes, tampil):
+            sns.heatmap(PROFIL_KLASTER[nama]["centroid"].T, cmap="coolwarm", center=0, annot=True, fmt=".1f", ax=ax, cbar=False, annot_kws={"fontsize": 7})
+            ax.set_title(nama, fontsize=8)
+            ax.set_xlabel("cluster")
+        plt.suptitle("Centroid (z-score) tiap cluster", y=1.02)
+        plt.tight_layout()
+        simpan_gambar("profil_centroid")
+        plt.show()
+
+
+def simpan_gambar_m3(nama):
+    plt.savefig(FIG_DIR_M3 / f"m3_{nama}.png", dpi=150, bbox_inches="tight")
+
+
+def plot_feature_analysis():
+    """Korelasi, VIF, dan sebaran 11 fitur."""
+    global fig, axes, vif_ord, col_vif, ax
     fig, axes = plt.subplots(1, 2, figsize=(16, 6.2), gridspec_kw={"width_ratios": [1.35, 1]})
     sns.heatmap(pr_tr_m3, cmap="coolwarm", center=0, vmin=-1, vmax=1, annot=True, fmt=".2f",
                 annot_kws={"size": 8}, ax=axes[0], cbar_kws={"label": "Korelasi Pearson"})
@@ -593,19 +522,11 @@ def plot_m3_feature_analysis(ctx: Dict[str, Any], save_dir: Optional[PathLike] =
     plt.tight_layout()
     simpan_gambar_m3("feature_analysis_distribusi")
     plt.show()
-    return ctx
 
 
-def plot_m3_permutation_importance(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M3 Bagian 14.3: grafik Unsupervised Permutation Feature Importance."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar_m3(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m3_{nama}.png", dpi=150, bbox_inches="tight")
-    perm_ari_df = ctx["perm_ari_df"]
-    perm_sil_df = ctx["perm_sil_df"]
+def plot_permutation_importance():
+    """Grafik permutation importance."""
+    global fig, axes, ord_s, ord_a
     fig, axes = plt.subplots(1, 2, figsize=(16, 5.5))
     ord_s = perm_sil_df.sort_values("Rata-rata ΔSil", ascending=True).index
     perm_sil_df.loc[ord_s, list(MODEL_P10.keys())].plot.barh(ax=axes[0], width=0.75)
@@ -623,20 +544,21 @@ def plot_m3_permutation_importance(ctx: Dict[str, Any], save_dir: Optional[PathL
     plt.tight_layout()
     simpan_gambar_m3("permutation_importance_orig")
     plt.show()
-    return ctx
 
 
-def plot_m3_feature_engineering(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M3 Bagian 15: distribusi 4 fitur rekayasa & korelasi 15 fitur."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar_m3(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m3_{nama}.png", dpi=150, bbox_inches="tight")
-    X_tr_eng_i = ctx["X_tr_eng_i"]
-    X_tr_eng_s = ctx["X_tr_eng_s"]
-    corr_15 = ctx["corr_15"]
+def plot_korelasi_15_fitur():
+    """Heatmap korelasi 15 fitur."""
+    plt.figure(figsize=(11, 9))
+    sns.heatmap(corr_15, cmap="coolwarm", center=0, vmin=-1, vmax=1, annot=True, fmt=".2f", annot_kws={"size": 7.5})
+    plt.title("Matriks Korelasi 15 Fitur (Experiment B: Original + Engineered, Data Latih)")
+    plt.tight_layout()
+    simpan_gambar_m3("korelasi_15_fitur")
+    plt.show()
+
+
+def plot_distribusi_fitur_rekayasa():
+    """Distribusi 4 fitur rekayasa sebelum dan sesudah preprocessing."""
+    global fig, axes, j, col
     fig, axes = plt.subplots(2, 4, figsize=(17, 6.5))
     for j, col in enumerate(FITUR_ENG_BARU):
         sns.histplot(X_tr_eng_i[col], bins=35, ax=axes[0, j], color="#4C78A8")
@@ -650,27 +572,11 @@ def plot_m3_feature_engineering(ctx: Dict[str, Any], save_dir: Optional[PathLike
     simpan_gambar_m3("feature_engineering_distribusi")
     plt.show()
 
-    plt.figure(figsize=(11, 9))
-    sns.heatmap(corr_15, cmap="coolwarm", center=0, vmin=-1, vmax=1, annot=True, fmt=".2f", annot_kws={"size": 7.5})
-    plt.title("Matriks Korelasi 15 Fitur (Experiment B: Original + Engineered, Data Latih)")
-    plt.tight_layout()
-    simpan_gambar_m3("korelasi_15_fitur")
-    plt.show()
-    return ctx
 
-
-def plot_m3_perbandingan_eksperimen(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M3 Bagian 17.3: grafik perbandingan Experiment A, B, C, dan D."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar_m3(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m3_{nama}.png", dpi=150, bbox_inches="tight")
-    AMBANG_ARI_SUBSAMPEL = ctx["AMBANG_ARI_SUBSAMPEL"]
-    KONDISI_M3 = ctx["KONDISI_M3"]
-    tabel_m3_angka = ctx["tabel_m3_angka"]
-    tabel_stab_ami_m3 = ctx["tabel_stab_ami_m3"]
+def plot_perbandingan_eksperimen_fitur():
+    """Grafik perbandingan Experiment A-D."""
+    global fig, axes, urutan_exp, label_pdk, x, width, warna_m, idx_m, nama_mod, cw, sub_c, sub_s
+    global off
     fig, axes = plt.subplots(1, 3, figsize=(18, 5.2))
     urutan_exp = list(KONDISI_M3.keys())
     label_pdk  = ["Exp A\nOriginal (11)", "Exp B\nEngineered (15)", "Exp C\nSelected", "Exp D\nEng + Selected"]
@@ -708,21 +614,11 @@ def plot_m3_perbandingan_eksperimen(ctx: Dict[str, Any], save_dir: Optional[Path
     plt.tight_layout()
     simpan_gambar_m3("perbandingan_eksperimen_fitur")
     plt.show()
-    return ctx
 
 
-def plot_m3_profil_centroid_terbaik(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M3 Bagian 18.1: heatmap profil centroid model terbaik M3."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar_m3(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m3_{nama}.png", dpi=150, bbox_inches="tight")
-    X_best_s = ctx["X_best_s"]
-    cen_best = ctx["cen_best"]
-    exp_best = ctx["exp_best"]
-    mod_best = ctx["mod_best"]
+def plot_profil_terbaik_m3():
+    """Heatmap centroid konfigurasi terbaik M3."""
+    global fig, ax
     fig, ax = plt.subplots(figsize=(6.5, max(4.2, 0.45 * len(X_best_s.columns) + 1.2)))
     sns.heatmap(cen_best.T, cmap="coolwarm", center=0, annot=True, fmt=".2f", ax=ax, cbar_kws={"label": "z-score"})
     ax.set_title(f"Centroid (z-score) Konfigurasi Terbaik M3:\n{mod_best} | {exp_best}", fontsize=10.5)
@@ -730,22 +626,15 @@ def plot_m3_profil_centroid_terbaik(ctx: Dict[str, Any], save_dir: Optional[Path
     plt.tight_layout()
     simpan_gambar_m3("profil_centroid_terbaik")
     plt.show()
-    return ctx
 
 
-def plot_m4_diagnosa_perbatasan(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M4 Bagian 20.2: sebaran silhouette OOF & profil kota perbatasan."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar_m4(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m4_{nama}.png", dpi=150, bbox_inches="tight")
-    df_oof_diag = ctx["df_oof_diag"]
-    n_b2 = ctx["n_b2"]
-    pct_b2 = ctx["pct_b2"]
-    pct_b3 = ctx["pct_b3"]
-    tabel_pola_perbatasan = ctx["tabel_pola_perbatasan"]
+def simpan_gambar_m4(nama):
+    plt.savefig(FIG_DIR_M4 / f"m4_{nama}.png", dpi=150, bbox_inches="tight")
+
+
+def plot_diagnosa_perbatasan():
+    """Silhouette OOF dan profil kota perbatasan."""
+    global fig, axes, x_pos, w
     fig, axes = plt.subplots(1, 2, figsize=(14.5, 4.8))
 
     # Panel kiri: distribusi skor silhouette out-of-fold KM2 vs KM3 pada Exp C 7D
@@ -774,20 +663,11 @@ def plot_m4_diagnosa_perbatasan(ctx: Dict[str, Any], save_dir: Optional[PathLike
     plt.tight_layout()
     simpan_gambar_m4("diagnosa_perbatasan")
     plt.show()
-    return ctx
 
 
-def plot_m4_nmf_dan_pca_beban(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M4 Bagian 21.2: heatmap muatan PCA Ortogonal & 4 faktor NMF."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar_m4(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m4_{nama}.png", dpi=150, bbox_inches="tight")
-    nmf_comp_m4 = ctx["nmf_comp_m4"]
-    pca_load_m4 = ctx["pca_load_m4"]
-    rep_pca_tr = ctx["rep_pca_tr"]
+def plot_muatan_pca_nmf():
+    """Heatmap muatan PCA dan komponen NMF."""
+    global fig, axes
     fig, axes = plt.subplots(1, 2, figsize=(13.5, 4.8))
     sns.heatmap(pca_load_m4, cmap="coolwarm", center=0, annot=True, fmt=".2f", ax=axes[0], cbar_kws={"label": "Loading"})
     axes[0].set_title(f"Muatan PCA Ortogonal (≥80% Varians: {rep_pca_tr.pca_.n_components_} PC)")
@@ -796,28 +676,12 @@ def plot_m4_nmf_dan_pca_beban(ctx: Dict[str, Any], save_dir: Optional[PathLike] 
     plt.tight_layout()
     simpan_gambar_m4("nmf_dan_pca_beban")
     plt.show()
-    return ctx
 
 
-def plot_m4_perbandingan_eksperimen(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M4 Bagian 22.3: perbandingan Exp A, B, C & trade-off kompleksitas."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar_m4(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m4_{nama}.png", dpi=150, bbox_inches="tight")
-    AMBANG_ARI_SUBSAMPEL = ctx["AMBANG_ARI_SUBSAMPEL"]
-    tabel_m4_angka = ctx["tabel_m4_angka"]
-    tabel_stab_ami_m4 = ctx["tabel_stab_ami_m4"]
-    gabung_m4 = tabel_m4_angka.merge(
-        tabel_stab_ami_m4[[
-            "Grup", "Model", "Representasi", "ARI_seed_mean", "ARI_sub_mean", "ARI_sub_min",
-            "ARI_vs_ExpA", "AMI_geo", "AMI_d_fee", "AMI_gap_flag", "AMI_flag_imputasi"
-        ]],
-        on=["Grup", "Model", "Representasi"], how="left"
-    )
-
+def plot_perbandingan_m4():
+    """Grafik perbandingan dan trade-off Milestone 4."""
+    global k_plot, sub_k, warna, fig, axes, y_pos, ref_sil_k, ax, palette_g, g_nm, grp_df, k_v, mk
+    global sub_gk, sorot, _, row_s, lbl_s
     # 1) Grafik perbandingan utama (k=2 & k=3): Silhouette CV, Sil_ref_7D, dan ARI Subsampel 80%
     for k_plot in K_UJI_M4:
         sub_k = gabung_m4[gabung_m4["k"] == k_plot].copy()
@@ -907,20 +771,11 @@ def plot_m4_perbandingan_eksperimen(ctx: Dict[str, Any], save_dir: Optional[Path
     plt.tight_layout()
     simpan_gambar_m4("tradeoff_performa_kompleksitas")
     plt.show()
-    if "gabung_m4" in locals(): ctx["gabung_m4"] = gabung_m4
-    return ctx
 
 
-def plot_m4_profil_finalis_p12(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M4 Bagian 23.1: heatmap profil centroid finalis rekomendasi P12."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def simpan_gambar_m4(nama):
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"m4_{nama}.png", dpi=150, bbox_inches="tight")
-    cen_fin_z = ctx["cen_fin_z"]
-    finalis_utama = ctx["finalis_utama"]
+def plot_profil_finalis_p12():
+    """Heatmap centroid finalis P12."""
+    global fig, ax
     fig, ax = plt.subplots(figsize=(6.8, 4.6))
     sns.heatmap(cen_fin_z.T, cmap="coolwarm", center=0, annot=True, fmt=".2f", ax=ax, cbar_kws={"label": "z-score (7D)"})
     ax.set_title(f"Profil Centroid (z-score) Finalis Rekomendasi P12:\n{finalis_utama['Model']} | {finalis_utama['Representasi']}", fontsize=10.5)
@@ -928,23 +783,15 @@ def plot_m4_profil_finalis_p12(ctx: Dict[str, Any], save_dir: Optional[PathLike]
     plt.tight_layout()
     simpan_gambar_m4("profil_finalis_p12")
     plt.show()
-    return ctx
 
 
-def plot_m5_error_distribution(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M5 Bagian 2.2: histogram silhouette OOF & jarak ke centroid."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def gambar(nama):
-        plt.tight_layout()
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"{nama}.png", dpi=150, bbox_inches="tight")
-        plt.show()
-    KONFIG = ctx["KONFIG"]
-    OOF = ctx["OOF"]
-    PENUH = ctx["PENUH"]
-    pct = ctx["pct"]
+def gambar(nama):
+    plt.tight_layout(); plt.savefig(FIG / f"{nama}.png", dpi=150, bbox_inches="tight"); plt.show()
+
+
+def plot_distribusi_error():
+    """Histogram silhouette dan jarak ke centroid."""
+    global fig, ax, a, f, k
     fig, ax = plt.subplots(2, 4, figsize=(16, 6), sharex=True)
     for a, (f, k) in zip(ax.ravel(), KONFIG):
         a.hist(OOF[f, k]["sendiri"], bins=40); a.axvline(0, color="red", lw=1)
@@ -955,24 +802,11 @@ def plot_m5_error_distribution(ctx: Dict[str, Any], save_dir: Optional[PathLike]
         a.hist(PENUH[f, k]["jarak"], bins=40); a.axvline(np.quantile(PENUH[f, k]["jarak"], .95), color="red", lw=1)
         a.set_title(f"{f} k={k} (garis: P95)"); a.set_xlabel("jarak ke centroid (dalam-sampel)")
     gambar("m5_2_2_hist_jarak")
-    return ctx
 
 
-def plot_m5_diagnostic_curves(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M5 Bagian 5: kurva diagnostik silhouette, margin/posterior, PC1, PCA 2D."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def gambar(nama):
-        plt.tight_layout()
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"{nama}.png", dpi=150, bbox_inches="tight")
-        plt.show()
-    KONFIG = ctx["KONFIG"]
-    LAB_OOF = ctx["LAB_OOF"]
-    OOF = ctx["OOF"]
-    PENUH = ctx["PENUH"]
-    SKOR_PC = ctx["SKOR_PC"]
+def plot_kurva_diagnostik():
+    """E4: silhouette plot, margin, kepadatan PC1, PCA 2D."""
+    global fig, ax, a, f, k, y, c, s, jenis, nama, x, m, S, b
     fig, ax = plt.subplots(2, 4, figsize=(16, 9), sharex=True)
     for a, (f, k) in zip(ax.ravel(), KONFIG):
         y = 0
@@ -1008,22 +842,11 @@ def plot_m5_diagnostic_curves(ctx: Dict[str, Any], save_dir: Optional[PathLike] 
         a.scatter(S[b, 0], S[b, 1], marker="x", c="red", s=10, label="sil < 0"); a.set_title(f"{f} k={k}"); a.legend(fontsize=8)
         a.set_xlabel("PC1"); a.set_ylabel("PC2")
     gambar("m5_5_4_pca2d")
-    return ctx
 
 
-def plot_m5_learning_curve(ctx: Dict[str, Any], save_dir: Optional[PathLike] = None) -> Dict[str, Any]:
-    """M5 Bagian 6: grafik learning curve silhouette & ARI."""
-    _fig_dir = Path(save_dir) if save_dir is not None else None
-    if _fig_dir is not None:
-        _fig_dir.mkdir(parents=True, exist_ok=True)
-    def gambar(nama):
-        plt.tight_layout()
-        if _fig_dir is not None:
-            plt.savefig(_fig_dir / f"{nama}.png", dpi=150, bbox_inches="tight")
-        plt.show()
-    KONFIG = ctx["KONFIG"]
-    UKURAN_LC = ctx["UKURAN_LC"]
-    tab_lc = ctx["tab_lc"]
+def plot_learning_curve():
+    """Kurva learning silhouette dan ARI."""
+    global kolom, nama, fig, ax, a, f, k, c
     for kolom, nama in [(["sil_latih", "sil_validasi"], "m5_6_2_kurva_silhouette"), (["ARI_vs_penuh"], "m5_6_3_kurva_ari")]:
         fig, ax = plt.subplots(2, 4, figsize=(16, 7), sharey=True)
         for a, (f, k) in zip(ax.ravel(), KONFIG):
@@ -1031,4 +854,3 @@ def plot_m5_learning_curve(ctx: Dict[str, Any], save_dir: Optional[PathLike] = N
                 a.plot([100 * u for u in UKURAN_LC], tab_lc.loc[(f, k)][c].values, marker="o", label=c)
             a.set_title(f"{f} k={k}"); a.set_xlabel("% data latih"); a.legend(fontsize=8)
         gambar(nama)
-    return ctx

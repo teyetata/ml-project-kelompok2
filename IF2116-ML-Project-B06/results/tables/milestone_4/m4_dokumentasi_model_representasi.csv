@@ -1,0 +1,9 @@
+Kategori,Nama,Konfigurasi Utama,Alasan Domain / Teknis
+Representasi (Acuan),Rep A: Selected 7D (M3),"7 fitur terpilih Exp C M3 (tc, msw_pc, sor, organic, paper, glass, other), skala z-score","Representasi terbaik M3 (100% stabil 5/5 fold, VIF maks 2,50)."
+Representasi Baru,Rep B1: PCA Ortogonal (>=80%),"PCA svd_solver='full', varians kumulatif >= 80% (fit fold latih)","Dekorelasi penuh (VIF=1,00) & pemadatan gradien operasional utama (paralel LSA/SVD P11)."
+Representasi Baru,Rep B2: L2-Normalized (Cosine),Normalizer(norm='l2') pada 7 fitur z-score per baris kotamadya,Mengukur kemiripan pola proporsi pengelolaan (sudut/kosinus) tanpa terdistorsi magnitudo ekstrem.
+Representasi Baru,Rep B3: NMF Factors (4D),"MinMaxScaler([0,1]) + NMF(n_components=4, init='nndsvda', max_iter=1000)",Variabel limbah secara alami non-negatif; NMF mengekstrak 4 faktor aditif mudah tafsir (P11).
+Model Acuan (M3),K-Means,"k in [2, 3], n_init=10, random_state=42",Previous Best Model P09–P10 (baseline pembanding wajib Experiment A).
+Model Lanjutan,Bisecting K-Means,"k in [2, 3], bisecting_strategy='biggest_inertia', n_init=10","Hybrid divisive-hierarchical & centroid; membelah klaster terbesar bertahap, native predict()."
+Model Lanjutan,BIRCH,"k in [2, 3], branching_factor=50, threshold=0,20*median_radius (anti-kolaps)","Clustering hierarkis berbasis CF-Tree; merangkum subcluster padat, tahan fluktuasi lokal."
+Model Lanjutan,Bayesian GMM diag,"k in [2, 3], covariance_type='diag', dirichlet_process prior=1.0, max_iter=300",Ekstensi probabilistik Bayesian dari GMM diag M2–M3 dengan regularisasi variasi (VI) & bobot adaptif.

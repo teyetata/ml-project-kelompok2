@@ -1,0 +1,5 @@
+nama,n_perbatasan,persen_perbatasan
+Baseline: K-Means (k=3),373,10.81159420289855
+Kandidat 4a: GMM tied (k=2),297,8.608695652173912
+Kandidat 4b: GMM diag (k=2),474,13.73913043478261
+Kandidat 4c: GMM spherical (k=2),1233,35.73913043478261

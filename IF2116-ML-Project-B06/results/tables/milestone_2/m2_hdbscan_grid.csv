@@ -1,0 +1,19 @@
+min_cluster_size,min_samples,metode,jumlah cluster (fold),% noise,% titik tercakup,% cluster terkecil,Silhouette (tanpa noise),Silhouette (noise = kelompok),cluster train penuh | noise,memenuhi syarat,alasan tidak memenuhi syarat
+70,11,eom,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+70,11,leaf,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+70,22,eom,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+70,22,leaf,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+70,44,eom,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+70,44,leaf,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+140,11,eom,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+140,11,leaf,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+140,22,eom,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+140,22,leaf,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+140,44,eom,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+140,44,leaf,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+280,11,eom,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+280,11,leaf,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+280,22,eom,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+280,22,leaf,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+280,44,eom,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%
+280,44,leaf,0,100.0,0.0,,tidak terdefinisi,tidak terdefinisi,- | noise 3450,tidak,< 2 cluster di sebagian fold; cluster terkecil < 5%; noise > 20%

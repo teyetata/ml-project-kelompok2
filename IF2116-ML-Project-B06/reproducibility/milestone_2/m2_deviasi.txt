@@ -1,0 +1,8 @@
+DEVIASI:
+
+
+PELATIHAN TAMBAHAN:
+K-Means k=4: 5 pelatihan CV (pembanding pada k yang sama)
+Ward k=4: 5 pelatihan CV (pembanding pada k yang sama)
+GMM full k=4: 5 pelatihan CV (pembanding pada k yang sama)
+Tabel deskriptif k = 2, 3, 4 (10.6): stabilitas (20 subsampel; 20 seed bila model beracak) dan label latih untuk 11 konfigurasi yang belum dihitung di 10.3-10.4

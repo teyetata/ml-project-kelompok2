@@ -174,36 +174,24 @@ def bangun_profil(
     return profil
 
 
-
+# ===========================================================================
+# Milestone 2-5 (notebooks/06_advanced_experiments.ipynb)
 # ---------------------------------------------------------------------------
-# Milestone 3 & 4: Feature Engineering (PraprosesSampahM3) dan Representasi (RepresentasiM4)
-# (dipindahkan dari ML_final_M2_M3_M4_M5_rev_run.ipynb tanpa mengubah inti kode)
-# ---------------------------------------------------------------------------
-
-from pathlib import Path
-from typing import Optional, Union
+# Isi dipindahkan dari sel notebook tanpa mengubah logikanya.
+# ===========================================================================
 
 from sklearn.decomposition import NMF, PCA
 from sklearn.preprocessing import MinMaxScaler, Normalizer, StandardScaler
 
-# Konstanta Milestone 3
-KOMP6_M3       = ["organic", "metal", "other", "paper", "glass", "plastic"]
-KOL_IMPUTASI_M3 = KOMP6_M3 + ["cres", "csor", "tc", "sor"]
-FITUR_ORIG_M3  = list(FITUR)   # 11 fitur original M1 & M2
+# Konstanta Milestone 3-4, sama dengan nilai di notebook
+SEED = 42
+KOL_IMPUTASI = ["organic", "metal", "other", "paper", "glass", "plastic", "cres", "csor", "tc", "sor"]
+FITUR_ORIG_M3 = list(FITUR)
 FITUR_ENG_BARU = ["csor_share", "cost_per_kg", "overhead_ratio", "dry_recyclable_share"]
-FITUR_ENG_ALL  = FITUR_ORIG_M3 + FITUR_ENG_BARU
-KOL_LOG_ENG    = list(KOL_LOG) + ["cost_per_kg"]   # cost_per_kg rasio biaya/volume ber-ekor kanan
-
-# Konstanta Milestone 4
-FITUR_M3_TERPILIH = ["tc", "msw_pc", "sor", "organic", "paper", "glass", "other"]  # 7 fitur Exp C (5/5 fold identik di M3)
-PCA_VAR_TARGET_M4 = 0.80           # ambang varians kumulatif representasi PCA Ortogonal
-NMF_N_KOMPONEN_M4 = 4              # jumlah faktor laten aditif NMF (Biaya, Volume, Pemilahan/Organik, Daur Ulang)
-REPRESENTASI_M4 = {
-    "Rep A: Selected 7D (M3)":        "orig_7d",
-    "Rep B1: PCA Ortogonal (>=80%)":  "pca_80",
-    "Rep B2: L2-Normalized (Cosine)": "l2_norm",
-    "Rep B3: NMF Factors (4D)":       "nmf_4d",
-}
+FITUR_ENG_ALL = FITUR_ORIG_M3 + FITUR_ENG_BARU
+KOL_LOG_ENG = list(KOL_LOG) + ["cost_per_kg"]
+PCA_VAR_TARGET_M4 = 0.80
+NMF_N_KOMPONEN_M4 = 4
 
 
 class PraprosesSampahM3:
@@ -215,7 +203,7 @@ class PraprosesSampahM3:
         self.mode_fe = mode_fe
         self.fitur_dasar = list(FITUR_ORIG_M3)
         self.fitur = list(FITUR_ENG_ALL if mode_fe else FITUR_ORIG_M3)
-        self.kol_imputasi = list(KOL_IMPUTASI_M3)
+        self.kol_imputasi = list(KOL_IMPUTASI)
         self.kol_log = list(KOL_LOG_ENG if mode_fe else KOL_LOG)
         self.min_prov, self.q = min_prov, q
 
@@ -269,52 +257,7 @@ class PraprosesSampahM3:
         return pd.DataFrame(self.scaler_.transform(Xw), index=X.index, columns=self.fitur)
 
 
-def hitung_vif(df_num: pd.DataFrame) -> pd.Series:
-    '''Menghitung Variance Inflation Factor (VIF) dari invers matriks korelasi.'''
-    corr = df_num.corr().values
-    inv_corr = np.linalg.pinv(corr)
-    return pd.Series(np.diag(inv_corr), index=df_num.columns, name="VIF")
-
-
-def jalankan_feature_engineering_m3(
-    X_tr_raw_m3: pd.DataFrame,
-    meta: pd.DataFrame,
-    save_dir: Optional[Union[str, Path]] = None,
-):
-    """Bagian 15 (EXP-21): jalankan feature engineering 4 fitur domain M3, hitung dokumentasi & korelasi 15 fitur."""
-    pp_eng_tr  = PraprosesSampahM3(mode_fe=True).fit(X_tr_raw_m3, meta)
-    X_tr_eng_i = pp_eng_tr.impute_dan_fe(X_tr_raw_m3, meta)
-    X_tr_eng_s = pp_eng_tr.transform(X_tr_raw_m3, meta)
-    vif_eng    = hitung_vif(X_tr_eng_s)
-
-    doc_fe = pd.DataFrame({
-        "Rumus": [
-            "csor / (cres + csor)",
-            "tc / msw_pc",
-            "clip((tc - (cres + csor)) / tc, 0, 1)",
-            "paper + glass + plastic + metal",
-        ],
-        "log1p?": ["Tidak", "Ya", "Tidak", "Tidak"],
-        "Min (asli)": X_tr_eng_i[FITUR_ENG_BARU].min().round(3).values,
-        "Median (asli)": X_tr_eng_i[FITUR_ENG_BARU].median().round(3).values,
-        "Max (asli)": X_tr_eng_i[FITUR_ENG_BARU].max().round(3).values,
-        "Skew (sebelum PP)": X_tr_eng_i[FITUR_ENG_BARU].skew().round(2).values,
-        "Skew (sesudah PP)": X_tr_eng_s[FITUR_ENG_BARU].skew().round(2).values,
-        "VIF (dalam 15 fitur)": vif_eng[FITUR_ENG_BARU].round(2).values,
-    }, index=FITUR_ENG_BARU).rename_axis("Fitur Baru")
-
-    corr_15 = X_tr_eng_s.corr()
-    if save_dir is not None:
-        out_dir = Path(save_dir)
-        out_dir.mkdir(parents=True, exist_ok=True)
-        doc_fe.to_csv(out_dir / "m3_feature_engineering_dokumentasi.csv")
-        corr_15.to_csv(out_dir / "m3_korelasi_15_fitur.csv")
-
-    print("=== Dokumentasi 4 Fitur Baru (Data Latih N = 3.450) ===")
-    print(doc_fe.to_string())
-    return pp_eng_tr, X_tr_eng_i, X_tr_eng_s, vif_eng, doc_fe, corr_15
-
-
+# ======================= 1) Kelas Transformator Representasi Data (Anti-Leakage) =======================
 class RepresentasiM4:
     '''Transformator representasi fitur anti-leakage untuk Milestone 4 (di-fit HANYA pada Xtr):
     - 'orig_7d': 7 fitur terpilih M3 (z-score, acuan Experiment A)
@@ -322,7 +265,7 @@ class RepresentasiM4:
     - 'l2_norm': Normalisasi L2 per kotamadya (geometri Cosine / profil arah relatif)
     - 'nmf_4d' : Non-Negative Matrix Factorization (4 faktor aditif pada skala Min-Max [0, 1])
     '''
-    def __init__(self, mode="orig_7d", pca_var=PCA_VAR_TARGET_M4, nmf_k=NMF_N_KOMPONEN_M4, seed=42):
+    def __init__(self, mode="orig_7d", pca_var=PCA_VAR_TARGET_M4, nmf_k=NMF_N_KOMPONEN_M4, seed=SEED):
         self.mode = mode
         self.pca_var = pca_var
         self.nmf_k = nmf_k
