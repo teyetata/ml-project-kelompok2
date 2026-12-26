@@ -1,1 +1,79 @@
-{}
+{
+  "project": "Klasterisasi kotamadya Italia berdasarkan profil pengelolaan limbah dan struktur biaya",
+  "task": "unsupervised clustering",
+  "data": {
+    "file": "data/raw/public_data_waste_fee.csv",
+    "doi": "10.17632/w5f9kg7743.1",
+    "license": "CC BY 4.0",
+    "rows_raw": 4341,
+    "columns_raw": 39,
+    "rows_after_cleaning": 4313
+  },
+  "split": {
+    "train": 3450,
+    "test": 863,
+    "test_size": 0.2,
+    "stratify": "region_impute",
+    "seed": 42,
+    "frozen_file": "data/external/run_ML.zip"
+  },
+  "cross_validation": {
+    "method": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "stratify": "region_impute",
+    "seed": 42,
+    "preprocessing_refit_per_fold": true
+  },
+  "features": ["tc", "cres", "csor", "msw_pc", "sor", "organic", "paper", "glass", "plastic", "metal", "other"],
+  "preprocessing": {
+    "imputation": {
+      "method": "median bertingkat",
+      "levels": ["province", "region_impute", "nasional"],
+      "min_values_per_province": 5,
+      "columns": ["organic", "metal", "other", "paper", "glass", "plastic", "cres", "csor", "tc", "sor"]
+    },
+    "log1p": ["tc", "cres", "csor", "msw_pc", "metal"],
+    "winsorizing_quantiles": [0.01, 0.99],
+    "scaling": "StandardScaler",
+    "fit_on": "data latih saja"
+  },
+  "baseline": {
+    "model": "KMeans",
+    "params": {"n_clusters": 3, "init": "k-means++", "n_init": 10, "random_state": 42}
+  },
+  "tuning_m6": {
+    "representations": ["11 fitur", "7 fitur", "PCA4 (dari 7)", "PCA5 (dari 7)", "PCA6 (dari 7)"],
+    "k": [2, 3, 4],
+    "kmeans": {"init": ["k-means++", "random"], "n_init": [10, 30]},
+    "gmm": {"covariance_type": ["full", "tied", "diag", "spherical"], "reg_covar": [1e-06, 0.0001, 0.01], "max_iter_retry": 500},
+    "n_configurations": 240,
+    "selection_rules": {
+      "min_cluster_pct": 5.0,
+      "min_ari_subsample": 0.8,
+      "min_ari_leave_one_region_out": 0.8,
+      "tie_threshold": 0.02,
+      "n_subsamples": 20
+    }
+  },
+  "final_model": {
+    "model": "KMeans",
+    "params": {"n_clusters": 2, "init": "random", "n_init": 10, "random_state": 42},
+    "file": "models/model_final.joblib"
+  },
+  "test_acceptance_criteria": {
+    "max_abs_silhouette_difference_vs_cv": 0.02,
+    "max_cluster_proportion_difference_points": 5.0,
+    "min_cluster_pct": 5.0
+  },
+  "expected_results": {
+    "cv": {
+      "baseline_k3": {"silhouette": 0.155, "davies_bouldin": 2.101, "pct_negative_silhouette": 10.522},
+      "final_k2": {"silhouette": 0.202, "davies_bouldin": 1.889, "pct_negative_silhouette": 3.971},
+      "gmm_k4": {"silhouette": 0.129, "davies_bouldin": 2.132, "pct_negative_silhouette": 28.29}
+    },
+    "train_cluster_sizes_final": [2267, 1183],
+    "test_final_k2": {"silhouette": 0.218, "davies_bouldin": 1.816, "pct_negative_silhouette": 4.983},
+    "test_baseline_k3": {"silhouette": 0.160, "davies_bouldin": 2.073, "pct_negative_silhouette": 10.429}
+  }
+}
