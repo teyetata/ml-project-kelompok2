@@ -1,0 +1,101 @@
+{
+  "project_id": "B06",
+  "experiment_group": "candidate_models",
+  "milestones_covered": ["M1", "M2"],
+  "experiment_ids": [
+    "EXP-04", "EXP-05", "EXP-06", "EXP-07", "EXP-08", "EXP-09",
+    "EXP-10", "EXP-11", "EXP-12", "EXP-13", "EXP-14", "EXP-15",
+    "EXP-16", "EXP-17", "EXP-18"
+  ],
+  "environment": {
+    "scikit_learn": "1.6.1",
+    "seed": 42,
+    "stability_seeds": "1000-1019 (20 seeds)",
+    "subsample_repeats": 20,
+    "subsample_ratio": 0.8
+  },
+  "data_protocol": {
+    "n_train": 3450,
+    "n_test_locked": 863,
+    "cv_folds": 5,
+    "features_11d": [
+      "tc", "cres", "csor", "msw_pc", "sor",
+      "organic", "paper", "glass", "plastic", "metal", "other"
+    ],
+    "reproduction_gate_exp10": {
+      "total_checks": 221,
+      "machine_identical": 71,
+      "within_rounding_0_0005": 150,
+      "failed": 0
+    }
+  },
+  "candidates": {
+    "gmm_full_m1": {
+      "k_sweep": [2, 3, 4, 5, 6, 7, 8],
+      "selected_k": 2,
+      "k3_cv": {"silhouette": 0.080, "pct_sil_neg": 40.1, "db": 2.768, "bw": 0.222, "val_ll_per_sample": -12.880},
+      "k2_cv": {"silhouette": 0.121, "pct_sil_neg": 28.3, "db": 2.656, "sil_1nn": 0.128, "ari_seed": 1.000, "ari_sub": 0.951}
+    },
+    "ward_m1": {
+      "k_sweep": [2, 3, 4, 5, 6, 7, 8],
+      "k_passing_min_size_5pct": [2, 3, 4, 5],
+      "selected_k": 2,
+      "k3_cv": {"silhouette": 0.092, "pct_sil_neg": 32.4, "db": 2.581, "bw": 0.247},
+      "k2_cv": {"silhouette": 0.178, "pct_sil_neg": 13.0, "db": 1.848, "sil_1nn": 0.178, "ari_sub": 0.382, "ari_sub_min": 0.055},
+      "continued_to_m6": false
+    },
+    "dbscan_m1": {
+      "initial_params": {"min_samples": 22, "eps_train_knee": 2.737},
+      "grid_size": 16,
+      "eligible_configs": 0,
+      "noise_pct_range_cv": [2.2, 72.8],
+      "continued_to_m6": false
+    },
+    "gmm_tied_m2": {
+      "k_sweep": [2, 3, 4, 5, 6, 7, 8],
+      "k_passing_min_size_5pct": [2, 3, 4],
+      "selected_k": 2,
+      "all_converged": true,
+      "k3_cv": {"silhouette": 0.099, "pct_sil_neg": 17.8, "db": 2.186, "bw": 0.244, "val_ll_per_sample": -13.545},
+      "k2_cv": {"silhouette": 0.144, "pct_sil_neg": 15.1, "db": 2.259, "sil_1nn": 0.145, "ari_seed": 0.994, "ari_sub": 0.635, "auc_pc1": 0.951}
+    },
+    "gmm_diag_m2": {
+      "k_sweep": [2, 3, 4, 5, 6, 7, 8],
+      "k_passing_min_size_5pct": [2, 3, 4, 5, 6, 7, 8],
+      "selected_k": 2,
+      "all_converged": true,
+      "k3_cv": {"silhouette": 0.108, "pct_sil_neg": 39.8, "db": 2.488, "bw": 0.307, "val_ll_per_sample": -14.259},
+      "k2_cv": {"silhouette": 0.183, "pct_sil_neg": 15.2, "db": 2.099, "sil_1nn": 0.177, "ari_seed": 0.996, "ari_sub": 0.901, "auc_pc1": 0.968},
+      "best_additional_model_m2": true
+    },
+    "gmm_spherical_m2": {
+      "k_sweep": [2, 3, 4, 5, 6, 7, 8],
+      "k_passing_min_size_5pct": [2, 3, 4, 5, 6, 7, 8],
+      "selected_k": 2,
+      "all_converged": true,
+      "k3_cv": {"silhouette": 0.107, "pct_sil_neg": 42.4, "db": 2.390, "bw": 0.305, "val_ll_per_sample": -14.598},
+      "k2_cv": {"silhouette": 0.138, "pct_sil_neg": 30.6, "db": 2.186, "sil_1nn": 0.141, "ari_seed": 1.000, "ari_sub": 0.971, "auc_pc1": 0.903}
+    },
+    "hdbscan_m2": {
+      "grid_params": {
+        "min_cluster_size": [70, 140, 280],
+        "min_samples": [11, 22, 44],
+        "cluster_selection_method": ["eom", "leaf"],
+        "metric": "euclidean",
+        "cluster_selection_epsilon": 0.0,
+        "allow_single_cluster": false
+      },
+      "grid_size": 18,
+      "eligible_configs": 0,
+      "clusters_found_all_configs": 0,
+      "noise_pct_all_configs": 100.0,
+      "continued_to_m6": false
+    }
+  },
+  "hypotheses_m2": {
+    "H1": "partially_supported",
+    "H2": "supported",
+    "H3": "rejected"
+  },
+  "deviations_m2": "none"
+}
