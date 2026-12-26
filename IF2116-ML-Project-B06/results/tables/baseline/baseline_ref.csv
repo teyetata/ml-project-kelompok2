@@ -1,0 +1,2 @@
+model,k,n_init,seed,n_train,silhouette_train,davies_bouldin_train,rasio_BW_train,silhouette_cv_rata2,silhouette_cv_std,davies_bouldin_cv_rata2,davies_bouldin_cv_std,rasio_BW_cv_rata2,rasio_BW_cv_std,ARI_seed_rata2,ARI_subsampel_rata2
+K-Means (baseline),3,10,42,3450,0.15414322028012448,2.1161732398965616,0.36845912416641685,0.15537351507193803,0.007533252894831716,2.1014640307762447,0.0631505972521457,0.3711551618963995,0.01827462030026699,0.9865383291005306,0.9340239968798965

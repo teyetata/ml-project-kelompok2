@@ -1,0 +1,7 @@
+,train (dalam-sampel),arah
+silhouette,0.15414322028012448,tinggi lebih baik
+% sampel silhouette < 0,10.81159420289855,rendah lebih baik
+davies_bouldin,2.1161732398965616,rendah lebih baik
+calinski_harabasz,635.0393005008194,tinggi lebih baik
+SSE per sampel,8.038241273962347,rendah lebih baik
+rasio antar/dalam (B/W),0.36845912416641685,tinggi lebih baik
