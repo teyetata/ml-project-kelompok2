@@ -1,0 +1,151 @@
+{
+  "project_id": "B06",
+  "experiment_group": "hyperparameter_tuning",
+  "milestone": "M6",
+  "experiment_ids": ["EXP-43", "EXP-44", "EXP-45"],
+  "execution_date": "2026-12-25",
+  "runtime_summary": {
+    "grid_search_fit_seconds_clean": 479.158,
+    "grid_search_wall_minutes": 9.4,
+    "stability_screening_minutes": 73.0,
+    "total_notebook_minutes": 83.0
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.6.1",
+    "seed": 42
+  },
+  "reproduction_gate_exp43": {
+    "reference": "hasil_output_m5.zip (F1-F4, k=2 and k=3)",
+    "checks_passed": 32,
+    "checks_total": 32,
+    "full_train_ari_all_8": 1.0,
+    "selector_7d_matches_m3": true
+  },
+  "search_space_exp44": {
+    "method": "Grid Search (exhaustive, custom anti-leakage CV loop)",
+    "common_hyperparameters": {
+      "representasi": ["11 fitur", "7 fitur", "PCA 4 (dari 7)", "PCA 5 (dari 7)", "PCA 6 (dari 7)"],
+      "k": [2, 3, 4]
+    },
+    "kmeans": {
+      "init": ["k-means++", "random"],
+      "n_init": [10, 30],
+      "trials": 60,
+      "cv_fits": 300,
+      "total_fit_seconds": 34.418,
+      "mean_seconds_per_fit": 0.115,
+      "sil11_range": [0.137, 0.202],
+      "sil11_median": 0.152
+    },
+    "gmm": {
+      "covariance_type": ["full", "tied", "diag", "spherical"],
+      "reg_covar": [1e-6, 1e-4, 1e-2],
+      "n_init": 10,
+      "max_iter": 100,
+      "fallback_max_iter": 500,
+      "trials": 180,
+      "cv_fits": 900,
+      "non_converged_fits": 0,
+      "total_fit_seconds": 444.740,
+      "mean_seconds_per_fit": 0.494,
+      "sil11_range": [0.080, 0.213],
+      "sil11_median": 0.132
+    },
+    "total_trials": 240,
+    "total_cv_fits": 1200,
+    "highest_raw_sil11_before_screening": {
+      "id": 179,
+      "model": "GMM",
+      "representasi": "PCA 5 (dari 7)",
+      "k": 2,
+      "covariance_type": "spherical",
+      "reg_covar": 0.01,
+      "sil11_mean": 0.213,
+      "sil11_std": 0.008,
+      "ari_loro_sisa_min": 0.168,
+      "status": "failed_loro"
+    }
+  },
+  "stability_screening_exp45": {
+    "strategy": "step_down_within_30_groups",
+    "configs_tested": 223,
+    "kmeans_tested": 54,
+    "gmm_tested": 169,
+    "configs_skipped_because_rank1_passed": 17,
+    "thresholds": {
+      "min_cluster_pct": 5.0,
+      "full_convergence_required": true,
+      "ari_subsample_80_20x_min": 0.80,
+      "ari_loro_19_regions_sisa_min": 0.80,
+      "tie_breaker_margin_sil11": 0.02
+    },
+    "passed_size_and_convergence": 223,
+    "passed_subsample_ari": 181,
+    "passed_all_4_criteria_groups": 3,
+    "passing_configurations": [
+      {
+        "id": 2,
+        "model": "K-Means",
+        "representasi": "11 fitur",
+        "k": 2,
+        "params": {"init": "random", "n_init": 10, "random_state": 42},
+        "sil11_mean": 0.202,
+        "sil11_std": 0.007,
+        "sil11_fold_range": [0.1908, 0.2118],
+        "db11": 1.889,
+        "pct_sil_neg": 3.97,
+        "ari_sub_mean": 0.973,
+        "ari_loro_sisa_min": 0.867,
+        "ari_no_imputation": 0.844,
+        "best_in_family": true,
+        "selected_as_final": true
+      },
+      {
+        "id": 8,
+        "model": "K-Means",
+        "representasi": "11 fitur",
+        "k": 4,
+        "params": {"init": "k-means++", "n_init": 10, "random_state": 42},
+        "sil11_mean": 0.152,
+        "sil11_std": 0.009,
+        "db11": 1.934,
+        "pct_sil_neg": 9.86,
+        "ari_sub_mean": 0.964,
+        "ari_loro_sisa_min": 0.829,
+        "ari_no_imputation": 0.904,
+        "best_in_family": false,
+        "selected_as_final": false
+      },
+      {
+        "id": 95,
+        "model": "GMM",
+        "representasi": "11 fitur",
+        "k": 4,
+        "params": {"covariance_type": "spherical", "reg_covar": 0.01, "n_init": 10, "random_state": 42},
+        "sil11_mean": 0.129,
+        "sil11_std": 0.010,
+        "db11": 2.132,
+        "pct_sil_neg": 28.29,
+        "ari_sub_mean": 0.952,
+        "ari_loro_sisa_min": 0.807,
+        "ari_no_imputation": 0.874,
+        "best_in_family": true,
+        "selected_as_final": false
+      }
+    ],
+    "selector_drift_during_loro": {
+      "Lombardia_held_out": "glass -> plastic",
+      "Calabria_held_out": "other -> csor",
+      "min_loro_trigger_counts": {"Calabria": 15, "Lombardia": 14, "Liguria": 1}
+    }
+  },
+  "tuning_impact_notes": {
+    "kmeans_id2_vs_m1_default_id0_delta_sil11": 0.000222,
+    "gmm_id95_vs_full_1e6": "0.129 vs 0.088 (~4x faster)",
+    "gmm_id95_vs_diag_1e6_m2_delta_sil11": 0.0066
+  }
+}
