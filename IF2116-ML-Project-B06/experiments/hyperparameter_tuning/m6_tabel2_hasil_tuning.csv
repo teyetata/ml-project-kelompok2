@@ -1,0 +1,3 @@
+Model,Best Parameters,Best CV Score (sil11),STD,Status
+K-Means,"representasi=11 fitur, k=2, init=random, n_init=10",0.2020568118158891,0.007473009998395665,lolos saringan
+GMM,"representasi=11 fitur, k=4, covariance_type=spherical, reg_covar=0.01, n_init=10",0.128798716541222,0.00996351534964238,lolos saringan

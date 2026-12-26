@@ -1,0 +1,16 @@
+Fitur,Asal,Exp A (Original),Exp B (Engineered),Exp C (Selected),Exp D (Eng+Sel)
+tc,Original,Ya,Ya,Ya,Dihilangkan
+cres,Original,Ya,Ya,Dihilangkan,Dihilangkan
+csor,Original,Ya,Ya,Dihilangkan,Ya
+msw_pc,Original,Ya,Ya,Ya,Ya
+sor,Original,Ya,Ya,Ya,Ya
+organic,Original,Ya,Ya,Ya,Dihilangkan
+paper,Original,Ya,Ya,Ya,Ya
+glass,Original,Ya,Ya,Ya,Dihilangkan
+plastic,Original,Ya,Ya,Dihilangkan,Dihilangkan
+metal,Original,Ya,Ya,Dihilangkan,Ya
+other,Original,Ya,Ya,Ya,Ya
+csor_share,Engineered (M3),-,Ya,-,Dihilangkan
+cost_per_kg,Engineered (M3),-,Ya,-,Ya
+overhead_ratio,Engineered (M3),-,Ya,-,Ya
+dry_recyclable_share,Engineered (M3),-,Ya,-,Dihilangkan

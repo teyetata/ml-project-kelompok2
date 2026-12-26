@@ -1,0 +1,3 @@
+Model,Metode,Hyperparameter,Trial,Jumlah pelatihan CV,Total waktu latih (detik)
+K-Means,Grid Search,"representasi, k, init, n_init",60,300,34.41751598199744
+GMM,Grid Search,"representasi, k, covariance_type, reg_covar",180,900,444.7403295529966
