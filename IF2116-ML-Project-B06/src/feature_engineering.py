@@ -172,3 +172,195 @@ def bangun_profil(
         imp_semua["csor"] / (imp_semua["cres"] + imp_semua["csor"])
     ).reindex(profil.index)
     return profil
+
+
+
+# ---------------------------------------------------------------------------
+# Milestone 3 & 4: Feature Engineering (PraprosesSampahM3) dan Representasi (RepresentasiM4)
+# (dipindahkan dari ML_final_M2_M3_M4_M5_rev_run.ipynb tanpa mengubah inti kode)
+# ---------------------------------------------------------------------------
+
+from pathlib import Path
+from typing import Optional, Union
+
+from sklearn.decomposition import NMF, PCA
+from sklearn.preprocessing import MinMaxScaler, Normalizer, StandardScaler
+
+# Konstanta Milestone 3
+KOMP6_M3       = ["organic", "metal", "other", "paper", "glass", "plastic"]
+KOL_IMPUTASI_M3 = KOMP6_M3 + ["cres", "csor", "tc", "sor"]
+FITUR_ORIG_M3  = list(FITUR)   # 11 fitur original M1 & M2
+FITUR_ENG_BARU = ["csor_share", "cost_per_kg", "overhead_ratio", "dry_recyclable_share"]
+FITUR_ENG_ALL  = FITUR_ORIG_M3 + FITUR_ENG_BARU
+KOL_LOG_ENG    = list(KOL_LOG) + ["cost_per_kg"]   # cost_per_kg rasio biaya/volume ber-ekor kanan
+
+# Konstanta Milestone 4
+FITUR_M3_TERPILIH = ["tc", "msw_pc", "sor", "organic", "paper", "glass", "other"]  # 7 fitur Exp C (5/5 fold identik di M3)
+PCA_VAR_TARGET_M4 = 0.80           # ambang varians kumulatif representasi PCA Ortogonal
+NMF_N_KOMPONEN_M4 = 4              # jumlah faktor laten aditif NMF (Biaya, Volume, Pemilahan/Organik, Daur Ulang)
+REPRESENTASI_M4 = {
+    "Rep A: Selected 7D (M3)":        "orig_7d",
+    "Rep B1: PCA Ortogonal (>=80%)":  "pca_80",
+    "Rep B2: L2-Normalized (Cosine)": "l2_norm",
+    "Rep B3: NMF Factors (4D)":       "nmf_4d",
+}
+
+
+class PraprosesSampahM3:
+    '''Ekstensi PraprosesSampah (Bagian 0.5) untuk Milestone 3:
+    - mode_fe=False: identik 100% dengan PraprosesSampah (11 fitur original)
+    - mode_fe=True : imputasi median bertingkat (fit train) -> 4 fitur domain -> log1p -> winsor P1-P99 -> z-score
+    '''
+    def __init__(self, mode_fe=False, min_prov=5, q=(0.01, 0.99)):
+        self.mode_fe = mode_fe
+        self.fitur_dasar = list(FITUR_ORIG_M3)
+        self.fitur = list(FITUR_ENG_ALL if mode_fe else FITUR_ORIG_M3)
+        self.kol_imputasi = list(KOL_IMPUTASI_M3)
+        self.kol_log = list(KOL_LOG_ENG if mode_fe else KOL_LOG)
+        self.min_prov, self.q = min_prov, q
+
+    def _tambah_fitur_domain(self, X_imp):
+        X = X_imp.copy()
+        denom_biaya = (X["cres"] + X["csor"]).replace(0, np.nan)
+        X["csor_share"] = (X["csor"] / denom_biaya).fillna(0.5)
+        X["cost_per_kg"] = X["tc"] / X["msw_pc"].clip(lower=1e-6)
+        X["overhead_ratio"] = ((X["tc"] - (X["cres"] + X["csor"])) / X["tc"].clip(lower=1e-6)).clip(lower=0.0, upper=1.0)
+        X["dry_recyclable_share"] = X["paper"] + X["glass"] + X["plastic"] + X["metal"]
+        return X[self.fitur]
+
+    def fit(self, X, meta_df):
+        m = meta_df.loc[X.index]
+        self.med_prov_, self.med_reg_, self.med_nas_ = {}, {}, {}
+        for k in self.kol_imputasi:
+            st = X[k].groupby(m["province"]).agg(["median", "count"])
+            self.med_prov_[k] = st.loc[st["count"] >= self.min_prov, "median"]
+            self.med_reg_[k]  = X[k].groupby(m["region_impute"]).median()
+            self.med_nas_[k]  = X[k].median()
+        X_fe  = self.impute_dan_fe(X, meta_df)
+        X_log = self._log(X_fe)
+        self.batas_ = X_log.quantile(list(self.q)).T
+        self.batas_.columns = ["P1", "P99"]
+        self.scaler_ = StandardScaler().fit(self._winsor(X_log))
+        return self
+
+    def impute_dan_fe(self, X, meta_df):
+        X = X[self.fitur_dasar].copy()
+        m = meta_df.loc[X.index]
+        for k in self.kol_imputasi:
+            kosong = X[k].isna()
+            if kosong.any():
+                isi = m["province"].map(self.med_prov_[k])
+                isi = isi.fillna(m["region_impute"].map(self.med_reg_[k])).fillna(self.med_nas_[k])
+                X.loc[kosong, k] = isi[kosong]
+        if self.mode_fe:
+            return self._tambah_fitur_domain(X)
+        return X[self.fitur]
+
+    def _log(self, X):
+        X = X.copy()
+        X[self.kol_log] = np.log1p(X[self.kol_log].clip(lower=0.0))
+        return X
+
+    def _winsor(self, X):
+        return X.clip(lower=self.batas_["P1"], upper=self.batas_["P99"], axis=1)
+
+    def transform(self, X, meta_df):
+        Xw = self._winsor(self._log(self.impute_dan_fe(X, meta_df)))
+        return pd.DataFrame(self.scaler_.transform(Xw), index=X.index, columns=self.fitur)
+
+
+def hitung_vif(df_num: pd.DataFrame) -> pd.Series:
+    '''Menghitung Variance Inflation Factor (VIF) dari invers matriks korelasi.'''
+    corr = df_num.corr().values
+    inv_corr = np.linalg.pinv(corr)
+    return pd.Series(np.diag(inv_corr), index=df_num.columns, name="VIF")
+
+
+def jalankan_feature_engineering_m3(
+    X_tr_raw_m3: pd.DataFrame,
+    meta: pd.DataFrame,
+    save_dir: Optional[Union[str, Path]] = None,
+):
+    """Bagian 15 (EXP-21): jalankan feature engineering 4 fitur domain M3, hitung dokumentasi & korelasi 15 fitur."""
+    pp_eng_tr  = PraprosesSampahM3(mode_fe=True).fit(X_tr_raw_m3, meta)
+    X_tr_eng_i = pp_eng_tr.impute_dan_fe(X_tr_raw_m3, meta)
+    X_tr_eng_s = pp_eng_tr.transform(X_tr_raw_m3, meta)
+    vif_eng    = hitung_vif(X_tr_eng_s)
+
+    doc_fe = pd.DataFrame({
+        "Rumus": [
+            "csor / (cres + csor)",
+            "tc / msw_pc",
+            "clip((tc - (cres + csor)) / tc, 0, 1)",
+            "paper + glass + plastic + metal",
+        ],
+        "log1p?": ["Tidak", "Ya", "Tidak", "Tidak"],
+        "Min (asli)": X_tr_eng_i[FITUR_ENG_BARU].min().round(3).values,
+        "Median (asli)": X_tr_eng_i[FITUR_ENG_BARU].median().round(3).values,
+        "Max (asli)": X_tr_eng_i[FITUR_ENG_BARU].max().round(3).values,
+        "Skew (sebelum PP)": X_tr_eng_i[FITUR_ENG_BARU].skew().round(2).values,
+        "Skew (sesudah PP)": X_tr_eng_s[FITUR_ENG_BARU].skew().round(2).values,
+        "VIF (dalam 15 fitur)": vif_eng[FITUR_ENG_BARU].round(2).values,
+    }, index=FITUR_ENG_BARU).rename_axis("Fitur Baru")
+
+    corr_15 = X_tr_eng_s.corr()
+    if save_dir is not None:
+        out_dir = Path(save_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        doc_fe.to_csv(out_dir / "m3_feature_engineering_dokumentasi.csv")
+        corr_15.to_csv(out_dir / "m3_korelasi_15_fitur.csv")
+
+    print("=== Dokumentasi 4 Fitur Baru (Data Latih N = 3.450) ===")
+    print(doc_fe.to_string())
+    return pp_eng_tr, X_tr_eng_i, X_tr_eng_s, vif_eng, doc_fe, corr_15
+
+
+class RepresentasiM4:
+    '''Transformator representasi fitur anti-leakage untuk Milestone 4 (di-fit HANYA pada Xtr):
+    - 'orig_7d': 7 fitur terpilih M3 (z-score, acuan Experiment A)
+    - 'pca_80' : PCA Ortogonal dengan varians kumulatif >= 80% (padat, VIF=1.00)
+    - 'l2_norm': Normalisasi L2 per kotamadya (geometri Cosine / profil arah relatif)
+    - 'nmf_4d' : Non-Negative Matrix Factorization (4 faktor aditif pada skala Min-Max [0, 1])
+    '''
+    def __init__(self, mode="orig_7d", pca_var=PCA_VAR_TARGET_M4, nmf_k=NMF_N_KOMPONEN_M4, seed=42):
+        self.mode = mode
+        self.pca_var = pca_var
+        self.nmf_k = nmf_k
+        self.seed = seed
+
+    def fit(self, X_df):
+        self.cols_in_ = list(X_df.columns)
+        X = np.asarray(X_df, dtype=float)
+        if self.mode == "orig_7d":
+            self.cols_out_ = list(self.cols_in_)
+        elif self.mode == "pca_80":
+            self.pca_ = PCA(n_components=self.pca_var, svd_solver="full", random_state=self.seed).fit(X)
+            self.cols_out_ = [f"PC{i+1}" for i in range(self.pca_.n_components_)]
+        elif self.mode == "l2_norm":
+            self.norm_ = Normalizer(norm="l2").fit(X)
+            self.cols_out_ = [f"{c}_l2" for c in self.cols_in_]
+        elif self.mode == "nmf_4d":
+            self.mm_ = MinMaxScaler().fit(X)
+            X_nn = np.clip(self.mm_.transform(X), 0.0, None)
+            self.nmf_ = NMF(
+                n_components=self.nmf_k, init="nndsvda", max_iter=1000, random_state=self.seed
+            ).fit(X_nn)
+            self.cols_out_ = [f"NMF_{i+1}" for i in range(self.nmf_k)]
+        else:
+            raise ValueError(f"Mode representasi tidak dikenal: {self.mode}")
+        return self
+
+    def transform(self, X_df):
+        X = np.asarray(X_df[self.cols_in_], dtype=float)
+        if self.mode == "orig_7d":
+            Z = X.copy()
+        elif self.mode == "pca_80":
+            Z = self.pca_.transform(X)
+        elif self.mode == "l2_norm":
+            Z = self.norm_.transform(X)
+        elif self.mode == "nmf_4d":
+            X_nn = np.clip(self.mm_.transform(X), 0.0, None)
+            Z = self.nmf_.transform(X_nn)
+        else:
+            raise ValueError(self.mode)
+        return pd.DataFrame(Z, index=X_df.index, columns=self.cols_out_)
