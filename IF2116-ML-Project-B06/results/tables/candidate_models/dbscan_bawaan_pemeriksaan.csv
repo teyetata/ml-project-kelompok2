@@ -1,0 +1,6 @@
+,nilai
+"n_cluster (eps=0.5, min_samples=5)",1.0
+"% noise (eps=0.5, min_samples=5)",99.5072463768116
+k-distance ke-22 persentil 10,1.376758790540995
+k-distance ke-22 persentil 50,1.980780718259509
+k-distance ke-22 persentil 90,2.782240489392487

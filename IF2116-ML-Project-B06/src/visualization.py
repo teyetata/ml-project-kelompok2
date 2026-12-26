@@ -205,3 +205,118 @@ def plot_silhouette_dan_ukuran(
     plt.tight_layout()
     _simpan_gambar(fig, save_dir, "baseline_silhouette_dan_ukuran.png")
     plt.show()
+
+
+# ===========================================================================
+# Bagian 6 dan 7 ML_final_UTS.ipynb: visualisasi kandidat model dan sapuan
+# (isi dipindahkan dari sel notebook; gambar disimpan ke results/figures/candidate_models/)
+# ===========================================================================
+
+try:
+    from .models import K_BASELINE, MODEL_K
+except ImportError:
+    from models import K_BASELINE, MODEL_K
+
+
+def plot_proyeksi_kandidat(
+    lab_train: pd.Series,
+    hasil_kand: Dict,
+    P_train: pd.DataFrame,
+    ve: np.ndarray,
+    pal: Sequence,
+    save_dir: Optional[PathLike] = None,
+) -> None:
+    """Bagian 6.7: proyeksi PCA 2D baseline dan tiap kandidat (warna = label model)."""
+    # Proyeksi PCA 2D (PCA dari 5.8, di-fit pada train). Hanya untuk menggambar.
+    panel = [("Baseline: K-Means (k=3)", lab_train)] + [(n, h["lab_train"]) for n, h in hasil_kand.items()]
+    fig, axes = plt.subplots(1, 4, figsize=(21, 5), sharex=True, sharey=True)
+    for ax, (nama, lab) in zip(axes, panel):
+        noise = lab.values == -1
+        if noise.any():
+            ax.scatter(P_train.loc[noise, "PC1"], P_train.loc[noise, "PC2"], s=22, color="black", marker="x",
+                       linewidths=0.9, label=f"noise (n={noise.sum()})", zorder=4)
+        for c in sorted(set(lab.values) - {-1}):
+            m_ = lab.values == c
+            ax.scatter(P_train.loc[m_, "PC1"], P_train.loc[m_, "PC2"], s=8, alpha=0.55, color=pal[c % len(pal)],
+                       label=f"cluster {c} (n={m_.sum()})")
+        ax.set_title(nama, fontsize=10)
+        ax.set_xlabel(f"PC1 ({ve[0]:.1%})")
+        ax.legend(markerscale=1.8, fontsize=8)
+    axes[0].set_ylabel(f"PC2 ({ve[1]:.1%})")
+    plt.tight_layout()
+    _simpan_gambar(fig, save_dir, "kandidat_proyeksi_pca_2d.png")
+    plt.show()
+
+
+def plot_sapuan_k(sapuan: Dict, save_dir: Optional[PathLike] = None) -> None:
+    """Bagian 7.3: grafik sapuan k dan elbow."""
+    gaya = {"K-Means": ("o", "-"), "GMM": ("s", "--"), "Agglomerative (Ward)": ("^", ":")}
+
+    def garis(ax, kol, kol_sd, judul):
+        for nama in MODEL_K:
+            t = sapuan[nama]
+            ax.errorbar(t.index, t[kol], yerr=t[kol_sd] if kol_sd else None, marker=gaya[nama][0], ls=gaya[nama][1],
+                        capsize=3, label=nama)
+        ax.axvline(K_BASELINE, color="gray", lw=0.8, ls=":")
+        ax.set_xlabel("k")
+        ax.set_title(judul)
+        ax.legend(fontsize=8)
+
+    fig, axes = plt.subplots(2, 3, figsize=(17, 9))
+    garis(axes[0, 0], "sil_rata2", "sil_std", "Silhouette CV (tinggi = baik)")
+    garis(axes[0, 1], "db_rata2", "db_std", "Davies-Bouldin CV (rendah = baik)")
+    garis(axes[0, 2], "bw_rata2", "bw_std", "Rasio B/W CV (tinggi = baik)")
+    garis(axes[1, 0], "sse_rata2", None, "Elbow: SSE per sampel (fold validasi)")
+    tg = sapuan["GMM"]
+    axes[1, 1].plot(tg.index, tg["bic"], marker="s", ls="--", color="tab:orange")
+    axes[1, 1].axvline(K_BASELINE, color="gray", lw=0.8, ls=":")
+    axes[1, 1].set_xlabel("k")
+    axes[1, 1].set_title("GMM: BIC per sampel pada data latih (rendah = baik)")
+    axes[1, 2].plot(tg.index, tg["ll_val"], marker="s", ls="--", color="tab:orange")
+    axes[1, 2].axvline(K_BASELINE, color="gray", lw=0.8, ls=":")
+    axes[1, 2].set_xlabel("k")
+    axes[1, 2].set_title("GMM: log-likelihood per sampel, fold validasi (tinggi = baik)")
+    plt.tight_layout()
+    _simpan_gambar(fig, save_dir, "sapuan_k_metrik_dan_elbow.png")
+    plt.show()
+
+
+def plot_profil_terpilih(
+    lab_pilih: Dict,
+    X_train_s: pd.DataFrame,
+    P_train: pd.DataFrame,
+    ve: np.ndarray,
+    save_dir: Optional[PathLike] = None,
+) -> None:
+    """Bagian 7.10 (gambar): heatmap centroid dan proyeksi PCA konfigurasi terpilih."""
+    n_model = len(lab_pilih)
+    fig, axes = plt.subplots(1, n_model, figsize=(5.2 * n_model, 5), sharey=True)
+    axes = np.atleast_1d(axes)
+    for ax, (nama, lab) in zip(axes, lab_pilih.items()):
+        ada = lab != -1
+        cen = X_train_s[ada].groupby(lab[ada]).mean()
+        sns.heatmap(cen.T, cmap="coolwarm", center=0, annot=True, fmt=".1f", ax=ax, cbar=False, annot_kws={"fontsize": 7})
+        ax.set_title(nama, fontsize=9)
+        ax.set_xlabel("cluster")
+    plt.suptitle("Centroid (z-score) tiap cluster pada konfigurasi terpilih", y=1.02)
+    plt.tight_layout()
+    _simpan_gambar(fig, save_dir, "terpilih_centroid_heatmap.png")
+    plt.show()
+
+    fig, axes = plt.subplots(1, n_model, figsize=(5.2 * n_model, 4.6), sharex=True, sharey=True)
+    axes = np.atleast_1d(axes)
+    for ax, (nama, lab) in zip(axes, lab_pilih.items()):
+        noise = lab.values == -1
+        if noise.any():
+            ax.scatter(P_train.loc[noise, "PC1"], P_train.loc[noise, "PC2"], s=18, color="black", marker="x", linewidths=0.8, label=f"noise (n={noise.sum()})", zorder=4)
+        for c in sorted(set(lab.values) - {-1}):
+            m_ = lab.values == c
+            ax.scatter(P_train.loc[m_, "PC1"], P_train.loc[m_, "PC2"], s=7, alpha=0.5, color=sns.color_palette("tab10")[c % 10], label=f"cluster {c} (n={m_.sum()})")
+        ax.set_title(nama, fontsize=9)
+        ax.set_xlabel(f"PC1 ({ve[0]:.1%})")
+        ax.legend(markerscale=1.8, fontsize=7)
+    axes[0].set_ylabel(f"PC2 ({ve[1]:.1%})")
+    plt.suptitle("Proyeksi PCA train (hanya untuk menggambar), warna = cluster", y=1.02)
+    plt.tight_layout()
+    _simpan_gambar(fig, save_dir, "terpilih_proyeksi_pca_2d.png")
+    plt.show()

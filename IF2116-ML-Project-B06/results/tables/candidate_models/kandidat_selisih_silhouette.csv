@@ -1,0 +1,4 @@
+Model,Fold 1,Fold 2,Fold 3,Fold 4,Fold 5,Rata-rata,Standar deviasi
+Kandidat 1: GMM,-0.075,-0.081,-0.080,-0.076,-0.066,-0.075,+0.006
+Kandidat 2: Agglomerative (Ward),-0.076,-0.063,-0.049,-0.056,-0.071,-0.063,+0.011
+Kandidat 3: DBSCAN,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi

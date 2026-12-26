@@ -1,0 +1,5 @@
+Model,Silhouette CV (aturan bawaan),Silhouette CV (1-NN untuk semua),Δ vs baseline (bawaan),Δ vs baseline (1-NN)
+Baseline: K-Means (k=3),0.155 ± 0.008,0.142 ± 0.008,-,-
+K-Means (k=2),0.202 ± 0.007,0.193 ± 0.008,+0.046,+0.050
+GMM (k=2),0.121 ± 0.008,0.128 ± 0.004,-0.035,-0.014
+Agglomerative (Ward) (k=2),0.178 ± 0.031,0.178 ± 0.031,+0.023,+0.036

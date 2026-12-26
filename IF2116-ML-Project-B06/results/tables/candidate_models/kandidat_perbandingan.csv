@@ -1,0 +1,5 @@
+Model,Silhouette ↑,% silhouette < 0 ↓,Davies-Bouldin ↓,Rasio B/W ↑,SSE per sampel ↓ (*),Jumlah cluster,% noise
+Baseline: K-Means (k=3),0.155 ± 0.008,10.522 ± 1.327,2.101 ± 0.063,0.371 ± 0.018,8.061 ± 0.254,3,0.0
+Kandidat 1: GMM,0.080 ± 0.007,40.087 ± 2.532,2.768 ± 0.102,0.222 ± 0.013,9.047 ± 0.341,3,0.0
+Kandidat 2: Agglomerative (Ward),0.092 ± 0.013,32.435 ± 10.050,2.581 ± 0.199,0.247 ± 0.018,8.856 ± 0.381,3,0.0
+Kandidat 3: DBSCAN,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,1,1.7

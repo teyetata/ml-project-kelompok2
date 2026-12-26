@@ -1,0 +1,5 @@
+,Baseline: K-Means (k=3),Kandidat 1: GMM,Kandidat 2: Agglomerative (Ward),Kandidat 3: DBSCAN
+Baseline: K-Means (k=3),1.0,0.30711433523009757,0.3179098846560586,
+Kandidat 1: GMM,0.30711433523009757,1.0,0.30585425307165137,
+Kandidat 2: Agglomerative (Ward),0.3179098846560586,0.30585425307165137,1.0,
+Kandidat 3: DBSCAN,,,,
