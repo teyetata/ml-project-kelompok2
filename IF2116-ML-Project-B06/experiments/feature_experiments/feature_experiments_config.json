@@ -1,0 +1,112 @@
+{
+  "project_id": "B06",
+  "experiment_group": "feature_experiments",
+  "milestones_covered": ["M3", "M4"],
+  "experiment_ids": [
+    "EXP-19", "EXP-20", "EXP-21", "EXP-22", "EXP-23", "EXP-24", "EXP-25", "EXP-26",
+    "EXP-27", "EXP-28", "EXP-29", "EXP-30", "EXP-31", "EXP-32", "EXP-33", "EXP-34"
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "seaborn": "0.13.2",
+    "seed": 42
+  },
+  "milestone_3": {
+    "models_evaluated": ["KMeans(k=3)", "KMeans(k=2)", "GMM_diag(k=2)"],
+    "feature_analysis_train_n3450": {
+      "max_vif_original_11d": {"feature": "sor", "vif": 3.67},
+      "top3_permutation_importance_delta_sil": [
+        {"feature": "sor", "mean_delta_sil": 0.0468, "mean_1_minus_ari": 0.3980},
+        {"feature": "cres", "mean_delta_sil": 0.0313, "mean_1_minus_ari": 0.3267},
+        {"feature": "tc", "mean_delta_sil": 0.0183, "mean_1_minus_ari": 0.2411}
+      ],
+      "bottom3_permutation_importance_delta_sil": [
+        {"feature": "paper", "mean_delta_sil": 0.0114},
+        {"feature": "plastic", "mean_delta_sil": 0.0109},
+        {"feature": "csor", "mean_delta_sil": 0.0056, "mean_1_minus_ari": 0.0815}
+      ],
+      "organic_imputation_sensitivity_n3062": {
+        "n_dropped_imputed": 388,
+        "ari_km3": 0.923,
+        "ari_km2": 0.843,
+        "ari_gmm_diag_k2": 0.923
+      }
+    },
+    "engineered_features_exp_b": {
+      "features_added": ["csor_share", "cost_per_kg", "overhead_ratio", "dry_recyclable_share"],
+      "total_dim": 15,
+      "vif_in_15d": {
+        "csor_share": 65.25,
+        "dry_recyclable_share": 43.70,
+        "cost_per_kg": 25.74,
+        "overhead_ratio": 5.15
+      }
+    },
+    "unsupervised_selector": {
+      "stage1_minmax_variance_threshold": 0.01,
+      "stage2_corr_threshold_exp_c": 0.55,
+      "stage2_corr_threshold_exp_d": 0.60,
+      "stage3_ranking": "0.5 * PCA_energy(>=70% var) + 0.5 * internal_KM2_permutation_delta_sil(n_repeats=10)",
+      "exp_c_selected_7d": ["tc", "msw_pc", "sor", "organic", "paper", "glass", "other"],
+      "exp_c_fold_stability": "7/7 identical across 5/5 folds",
+      "exp_c_max_vif": 2.50,
+      "exp_d_selected_8d_full_train": ["csor", "msw_pc", "sor", "paper", "metal", "other", "cost_per_kg", "overhead_ratio"],
+      "exp_d_max_vif": 2.08
+    },
+    "best_config_m3": {
+      "model": "KMeans(k=2)",
+      "condition": "Exp C: Selected (7D)",
+      "params": 14,
+      "silhouette_cv_7d": 0.230,
+      "silhouette_std": 0.008,
+      "davies_bouldin": 1.713,
+      "pct_sil_neg": 3.391,
+      "sil_1nn": 0.224,
+      "ari_subsample_80": 0.971
+    },
+    "passed_4_of_4_criteria": ["KMeans(k=3)@ExpC", "KMeans(k=2)@ExpC", "KMeans(k=3)@ExpD"],
+    "hypotheses_m3": {
+      "H4": "rejected",
+      "H5": "supported",
+      "H6": "partially_supported"
+    },
+    "total_artifacts_m3_output": 34
+  },
+  "milestone_4": {
+    "base_features": "Exp C (7D from M3)",
+    "total_configurations": 20,
+    "cv_fits": 100,
+    "new_representations": {
+      "Rep_B1_PCA": {"svd_solver": "full", "var_threshold": 0.80, "components_actual": 5, "variance_explained_pct": 90.7, "vif": 1.00},
+      "Rep_B2_L2": {"norm": "l2", "dim": 7},
+      "Rep_B3_NMF": {"scaler": "MinMaxScaler([0,1])", "n_components": 4, "init": "nndsvda", "max_iter": 1000, "reconstruction_error": 14.606}
+    },
+    "advanced_models": {
+      "BisectingKMeans": {"k": [2, 3], "bisecting_strategy": "biggest_inertia", "n_init": 10},
+      "BIRCH": {"k": [2, 3], "branching_factor": 50, "rel_threshold": 0.20, "auto_halve": true},
+      "BayesianGMM_diag": {"k": [2, 3], "covariance_type": "diag", "dirichlet_process_prior": 1.0, "n_init": 5, "max_iter": 300}
+    },
+    "best_exp_b1_representation": "Rep B1: PCA Ortogonal (5D)",
+    "key_results": {
+      "km2_pca5d": {"sil_active": 0.250, "sil_ref_7d": 0.231, "db": 1.586, "pct_sil_neg": 2.522, "ari_sub": 0.965, "ari_vs_expA": 0.986, "params": 10},
+      "km3_pca5d": {"sil_active": 0.216, "sil_ref_7d": 0.194, "db": 1.557, "pct_sil_neg": 3.797, "ari_sub": 0.976, "ari_vs_expA": 0.985, "params": 15, "passed_4_of_4": true},
+      "km2_nmf4d_distortion_audit": {"sil_active": 0.376, "sil_ref_7d": 0.164, "delta_sil_7d_vs_expA": -0.067, "ari_vs_expA": 0.344},
+      "birch_stability_failure_ari_sub_range": [0.335, 0.448],
+      "bgmm_pca5d_degradation": {"k2_sil_active": 0.080, "k3_sil_active": 0.037}
+    },
+    "artifact_audit_max_ami": {"gap_flag": 0.041, "flag_imputasi": 0.040},
+    "hypotheses_m4": {
+      "H7": "supported_narrow_margin",
+      "H8": "partially_supported_negligible_gain",
+      "H9": "partially_supported"
+    },
+    "deviations_m4": "none",
+    "total_artifacts_m4_output": 29
+  },
+  "final_disposition_in_m6": "11_original_features_retained_because_all_7d_and_pca_groups_failed_LORO_0.80"
+}
