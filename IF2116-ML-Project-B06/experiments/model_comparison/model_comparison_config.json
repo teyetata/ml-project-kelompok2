@@ -1,0 +1,143 @@
+{
+  "project_id": "B06",
+  "experiment_group": "model_comparison",
+  "milestones_covered": ["M5", "M6", "M7"],
+  "experiment_ids": [
+    "EXP-35", "EXP-36", "EXP-37", "EXP-38", "EXP-39", "EXP-40", "EXP-41", "EXP-42",
+    "EXP-46", "EXP-47"
+  ],
+  "milestone_5_diagnostics": {
+    "execution_date": "2026-12-24",
+    "panel": ["F1_KM_11D", "F2_GMM_diag_11D", "F3_KM_7D", "F4_KM_PCA5D"],
+    "k_values": [2, 3],
+    "reproduction_gate_exp35": {"passed": 36, "total": 36},
+    "problematic_oof_counts_range": [87, 1373],
+    "segment_flags_summary": {"difficult_rows": 44, "unstable_rows": 51},
+    "gaussian_null_max_margin_all_8": 0.047,
+    "gaussian_null_threshold": 0.05,
+    "learning_curve_100pct_gap_range": [0.0, 0.002],
+    "learning_curve_100pct_ari_range": [0.839, 0.979],
+    "lowest_loro_sisa_min": {"config": "F1_k3", "ari": 0.288, "region_held_out": "Lombardia"},
+    "lowest_ablation_ari": {"config": "F1_k3", "feature_dropped": "other", "ari": 0.294},
+    "k3_descriptive_filter_passed": ["F1", "F2", "F3", "F4"]
+  },
+  "milestone_6_selection": {
+    "execution_timestamp": "2026-12-25 12:01:10",
+    "selection_rule_source": "keputusan_M6.md (bagian 5)",
+    "tie_margin_sil11": 0.02,
+    "tie_breaker_invoked": false,
+    "top_passing_margin_over_second": 0.050,
+    "compared_models_cv_5fold": {
+      "final_kmeans_k2_id2": {
+        "representasi": "11 fitur",
+        "k": 2,
+        "params": {"init": "random", "n_init": 10, "random_state": 42},
+        "sil11_mean": 0.202,
+        "sil11_std": 0.007,
+        "db11": 1.889,
+        "pct_sil_neg": 3.97,
+        "sil7": 0.213,
+        "min_cluster_pct": 34.2,
+        "ari_sub_mean": 0.973,
+        "ari_loro_sisa_min": 0.867,
+        "ari_no_imputation": 0.844,
+        "n_parameters": 22,
+        "fit_seconds_per_fold": 0.034,
+        "decision": "FINAL"
+      },
+      "baseline_kmeans_k3_id4": {
+        "representasi": "11 fitur",
+        "k": 3,
+        "params": {"init": "k-means++", "n_init": 10, "random_state": 42},
+        "sil11_mean": 0.155,
+        "sil11_std": 0.008,
+        "db11": 2.101,
+        "pct_sil_neg": 10.52,
+        "sil7": 0.163,
+        "min_cluster_pct": 26.8,
+        "ari_sub_mean": 0.927,
+        "ari_loro_sisa_min": 0.288,
+        "n_parameters": 33,
+        "fit_seconds_per_fold": 0.064,
+        "decision": "benchmark_failed_loro"
+      },
+      "gmm_best_k4_id95": {
+        "representasi": "11 fitur",
+        "k": 4,
+        "params": {"covariance_type": "spherical", "reg_covar": 0.01, "n_init": 10, "random_state": 42},
+        "sil11_mean": 0.129,
+        "sil11_std": 0.010,
+        "db11": 2.132,
+        "pct_sil_neg": 28.29,
+        "sil7": 0.140,
+        "min_cluster_pct": 14.1,
+        "ari_sub_mean": 0.952,
+        "ari_loro_sisa_min": 0.807,
+        "ari_no_imputation": 0.874,
+        "n_parameters": 51,
+        "fit_seconds_per_fold": 0.260,
+        "decision": "benchmark_passed_lower_sil11"
+      },
+      "kmeans_k4_id8": {
+        "representasi": "11 fitur",
+        "k": 4,
+        "sil11_mean": 0.152,
+        "sil11_std": 0.009,
+        "db11": 1.934,
+        "pct_sil_neg": 9.86,
+        "ari_sub_mean": 0.964,
+        "ari_loro_sisa_min": 0.829,
+        "n_parameters": 44,
+        "fit_seconds_per_fold": 0.083,
+        "decision": "passed_lower_sil11"
+      },
+      "gmm_pca5_k2_id179": {
+        "representasi": "PCA 5 (dari 7)",
+        "k": 2,
+        "sil11_mean": 0.213,
+        "sil11_std": 0.008,
+        "db11": 1.818,
+        "pct_sil_neg": 4.90,
+        "ari_sub_mean": 0.964,
+        "ari_loro_sisa_min": 0.168,
+        "fit_seconds_per_fold": 0.202,
+        "decision": "highest_raw_score_failed_loro"
+      }
+    },
+    "pairwise_ari_train_n3450": {
+      "final_id2_vs_m5_f1_k2": 0.9965,
+      "km7d_k2_vs_kmpca5_k2": 0.986,
+      "final_id2_vs_km7d_pca5_k2_range": [0.704, 0.706],
+      "final_id2_vs_baseline_k3": 0.493,
+      "final_id2_vs_km_k4_id8": 0.304,
+      "final_id2_vs_gmm_k4_id95": 0.263,
+      "km_k4_id8_vs_gmm_k4_id95": 0.650
+    }
+  },
+  "milestone_7_holdout_comparison": {
+    "reproduction_gate_m7": "PASSED",
+    "n_train": 3450,
+    "n_test": 863,
+    "final_kmeans_k2_test": {
+      "silhouette": 0.218,
+      "pct_sil_neg": 4.98,
+      "davies_bouldin": 1.816,
+      "sse_per_sample": 8.865,
+      "min_cluster_pct": 34.30,
+      "cluster_counts": [567, 296]
+    },
+    "baseline_kmeans_k3_test": {
+      "silhouette": 0.160,
+      "pct_sil_neg": 10.43,
+      "davies_bouldin": 2.073,
+      "sse_per_sample": 7.991,
+      "min_cluster_pct": 28.62
+    },
+    "consistency_checks_3_of_3": {
+      "abs_delta_sil_test_vs_cv": 0.0158,
+      "max_delta_cluster_prop_pts": 0.0091,
+      "min_cluster_pct_test": 34.2990,
+      "status": "KONSISTEN"
+    }
+  }
+}
