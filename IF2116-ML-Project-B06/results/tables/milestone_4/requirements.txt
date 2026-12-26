@@ -1,0 +1,8 @@
+# Dihasilkan otomatis oleh ML_final_M2_M3_M4.ipynb (Bagian 24.1)
+# Python 3.12.0 | scikit-learn >= 1.3 diperlukan untuk HDBSCAN & BisectingKMeans
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+seaborn==0.13.2

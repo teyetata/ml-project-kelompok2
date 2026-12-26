@@ -1,0 +1,4 @@
+,verdik,bukti
+H1,dikuatkan sebagian,pada k=3: tied 17.8% vs full 40.1% (5/5 fold lebih rendah); diag 39.8% vs full 40.1% (2/5 fold lebih rendah); spherical 42.4% vs full 40.1% (1/5 fold lebih rendah) | pada k terpilih: tied (k=2) dikuatkan; diag (k=2) tidak dikuatkan; spherical (k=2) tidak dikuatkan
+H2,dikuatkan,"log-likelihood validasi/n pada k=3: full -12.880, tied -13.545, diag -14.259, spherical -14.598 | per k: k=2: dikuatkan, k=3: dikuatkan, k=4: dikuatkan"
+H3,ditolak,0/18 konfigurasi memenuhi syarat kelayakan: tidak terbukti ada struktur kepadatan terpisah pada 11 fitur ini

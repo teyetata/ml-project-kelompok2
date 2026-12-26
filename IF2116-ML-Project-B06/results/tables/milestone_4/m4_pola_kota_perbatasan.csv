@@ -1,0 +1,8 @@
+Fitur,Mean z Perbatasan (sil<0),Mean z Kota Inti (sil>=0),Selisih z (Perbatasan - Inti),Std z Perbatasan,Std z Kota Inti,Median Asli Perbatasan,Median Asli Kota Inti
+tc,0.414,-0.015,0.428,0.757,1.005,159.87,135.96
+msw_pc,0.057,-0.002,0.06,1.056,0.998,445.74,435.87
+sor,-0.161,0.006,-0.166,0.664,1.01,63.9,71.3
+organic,-0.268,0.009,-0.278,0.87,1.003,20.49,24.81
+paper,-0.078,0.003,-0.081,1.032,0.999,9.85,10.94
+glass,-0.086,0.003,-0.089,1.025,0.999,8.27,9.17
+other,-0.29,0.01,-0.3,0.894,1.002,5.83,7.03

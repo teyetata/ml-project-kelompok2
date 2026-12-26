@@ -1,0 +1,4 @@
+,% sil < 0 varian,% sil < 0 GMM full,selisih rata-rata,fold dengan nilai lebih rendah,H1 pada k ini
+tied (k=2),15.101449275362318,28.28985507246377,-13.18840579710145,5/5,dikuatkan
+diag (k=2),15.159420289855074,28.28985507246377,-13.130434782608697,4/5,tidak dikuatkan
+spherical (k=2),30.550724637681164,28.28985507246377,2.2608695652173907,1/5,tidak dikuatkan

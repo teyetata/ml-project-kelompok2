@@ -1,0 +1,176 @@
+{
+  "versi": {
+    "python": "3.12.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1"
+  },
+  "seed": 42,
+  "n_init": 10,
+  "finalis": {
+    "F1": {
+      "nama": "K-Means, 11 fitur (M1)",
+      "jenis": "kmeans",
+      "fitur": [
+        "tc",
+        "cres",
+        "csor",
+        "msw_pc",
+        "sor",
+        "organic",
+        "paper",
+        "glass",
+        "plastic",
+        "metal",
+        "other"
+      ],
+      "pca": null
+    },
+    "F2": {
+      "nama": "GMM diag, 11 fitur (M2)",
+      "jenis": "gmm",
+      "fitur": [
+        "tc",
+        "cres",
+        "csor",
+        "msw_pc",
+        "sor",
+        "organic",
+        "paper",
+        "glass",
+        "plastic",
+        "metal",
+        "other"
+      ],
+      "pca": null
+    },
+    "F3": {
+      "nama": "K-Means, 7 fitur (M3)",
+      "jenis": "kmeans",
+      "fitur": [
+        "tc",
+        "msw_pc",
+        "sor",
+        "organic",
+        "paper",
+        "glass",
+        "other"
+      ],
+      "pca": null
+    },
+    "F4": {
+      "nama": "K-Means, PCA dari 7 fitur (M4)",
+      "jenis": "kmeans",
+      "fitur": [
+        "tc",
+        "msw_pc",
+        "sor",
+        "organic",
+        "paper",
+        "glass",
+        "other"
+      ],
+      "pca": 0.8
+    }
+  },
+  "k": [
+    2,
+    3
+  ],
+  "ambang_margin": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "ambang_posterior": [
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "ambang_pindah": 0.2,
+  "perbatasan_margin": 0.1,
+  "perbatasan_posterior": 0.9,
+  "rasio_lembah_jelas": 0.8,
+  "seed_noise": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "seed_learning_curve": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009
+  ],
+  "seed_data_acuan": [
+    4000,
+    4001,
+    4002,
+    4003,
+    4004,
+    4005,
+    4006,
+    4007,
+    4008,
+    4009,
+    4010,
+    4011,
+    4012,
+    4013,
+    4014,
+    4015,
+    4016,
+    4017,
+    4018,
+    4019
+  ],
+  "seed_subsampel": 42,
+  "berkas_masukan": [
+    "public_data_waste_fee.csv",
+    "run_ML.zip"
+  ],
+  "faktor_segmen": 1.5,
+  "n_min_segmen": 50,
+  "ari_stabil": 0.8,
+  "n_subsampel": 20,
+  "sigma_noise": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "ukuran_learning_curve": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "data_uji": "tidak dipakai"
+}

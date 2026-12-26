@@ -1,0 +1,27 @@
+Eksperimen,Fitur,Dipilih (dari 5 fold)
+Exp C: Selected (dari 11),tc,5
+Exp C: Selected (dari 11),cres,0
+Exp C: Selected (dari 11),csor,0
+Exp C: Selected (dari 11),msw_pc,5
+Exp C: Selected (dari 11),sor,5
+Exp C: Selected (dari 11),organic,5
+Exp C: Selected (dari 11),paper,5
+Exp C: Selected (dari 11),glass,5
+Exp C: Selected (dari 11),plastic,0
+Exp C: Selected (dari 11),metal,0
+Exp C: Selected (dari 11),other,5
+Exp D: Eng + Selected (15),tc,0
+Exp D: Eng + Selected (15),cres,1
+Exp D: Eng + Selected (15),csor,5
+Exp D: Eng + Selected (15),msw_pc,5
+Exp D: Eng + Selected (15),sor,5
+Exp D: Eng + Selected (15),organic,1
+Exp D: Eng + Selected (15),paper,5
+Exp D: Eng + Selected (15),glass,0
+Exp D: Eng + Selected (15),plastic,0
+Exp D: Eng + Selected (15),metal,4
+Exp D: Eng + Selected (15),other,4
+Exp D: Eng + Selected (15),csor_share,0
+Exp D: Eng + Selected (15),cost_per_kg,5
+Exp D: Eng + Selected (15),overhead_ratio,5
+Exp D: Eng + Selected (15),dry_recyclable_share,0

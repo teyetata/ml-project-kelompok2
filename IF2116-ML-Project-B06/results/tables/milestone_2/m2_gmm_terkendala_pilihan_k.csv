@@ -1,0 +1,4 @@
+,k terpilih (aturan utama),k silhouette tertinggi,k Davies-Bouldin terendah,k BIC terendah,k log-lik. validasi tertinggi,k layak (cluster terkecil >= 5%),pemeriksa tidak sepakat dengan k terpilih
+tied,2,2,4,4,4,"2,3,4","Davies-Bouldin terendah, BIC terendah, log-lik. validasi tertinggi"
+diag,2,2,2,8,8,"2,3,4,5,6,7,8","BIC terendah, log-lik. validasi tertinggi"
+spherical,2,2,8,8,8,"2,3,4,5,6,7,8","Davies-Bouldin terendah, BIC terendah, log-lik. validasi tertinggi"

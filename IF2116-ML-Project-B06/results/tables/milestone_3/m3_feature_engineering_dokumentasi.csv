@@ -1,0 +1,5 @@
+Fitur Baru,Rumus,log1p?,Min (asli),Median (asli),Max (asli),Skew (sebelum PP),Skew (sesudah PP),VIF (dalam 15 fitur)
+csor_share,csor / (cres + csor),Tidak,0.024,0.551,0.965,-0.57,-0.58,65.25
+cost_per_kg,tc / msw_pc,Ya,0.055,0.32,1.985,1.95,0.81,25.74
+overhead_ratio,"clip((tc - (cres + csor)) / tc, 0, 1)",Tidak,0.0,0.285,0.835,0.32,0.29,5.15
+dry_recyclable_share,paper + glass + plastic + metal,Tidak,0.0,28.408,69.658,0.05,-0.06,43.7

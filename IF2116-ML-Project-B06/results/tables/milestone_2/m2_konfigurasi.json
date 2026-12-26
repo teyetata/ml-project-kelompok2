@@ -1,0 +1,207 @@
+{
+  "versi_pustaka": {
+    "python": "3.12.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "seaborn": "0.13.2"
+  },
+  "data": {
+    "baris_mentah": 4341,
+    "baris_bersih": 4313,
+    "n_train": 3450,
+    "n_test_tidak_dipakai": 863,
+    "fitur": [
+      "tc",
+      "cres",
+      "csor",
+      "msw_pc",
+      "sor",
+      "organic",
+      "paper",
+      "glass",
+      "plastic",
+      "metal",
+      "other"
+    ],
+    "split_beku": "baseline_split_istat.csv (run_ML.zip)",
+    "fold_beku": "baseline_folds_istat.csv (run_ML.zip)"
+  },
+  "keacakan": {
+    "SEED": 42,
+    "seed_stabilitas": "1000-1019",
+    "n_init": 10
+  },
+  "aturan_keputusan": {
+    "syarat_ukuran_min_persen": 5.0,
+    "syarat_noise_maks_persen": 20.0,
+    "ambang_selisih_silhouette": 0.02,
+    "ambang_ARI_subsampel": 0.8,
+    "max_iter_bawaan": 100,
+    "max_iter_sensitivitas": 500
+  },
+  "grid": {
+    "GMM_tipe_kovarians": [
+      "tied",
+      "diag",
+      "spherical"
+    ],
+    "GMM_k": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "HDBSCAN_min_cluster_size": [
+      70,
+      140,
+      280
+    ],
+    "HDBSCAN_min_samples": [
+      11,
+      22,
+      44
+    ],
+    "HDBSCAN_metode": [
+      "eom",
+      "leaf"
+    ],
+    "HDBSCAN_acuan": {
+      "min_cluster_size": 140,
+      "min_samples": 22,
+      "metode": "eom"
+    },
+    "DBSCAN_min_samples": [
+      5,
+      11,
+      22,
+      44
+    ],
+    "DBSCAN_eps_persentil": [
+      20,
+      40,
+      60,
+      80
+    ]
+  },
+  "parameter_model": {
+    "GMM (get_params)": {
+      "full": {
+        "covariance_type": "full",
+        "init_params": "kmeans",
+        "max_iter": 100,
+        "n_components": 3,
+        "n_init": 10,
+        "random_state": 42,
+        "reg_covar": 1e-06,
+        "tol": 0.001
+      },
+      "tied": {
+        "covariance_type": "tied",
+        "init_params": "kmeans",
+        "max_iter": 100,
+        "n_components": 3,
+        "n_init": 10,
+        "random_state": 42,
+        "reg_covar": 1e-06,
+        "tol": 0.001
+      },
+      "diag": {
+        "covariance_type": "diag",
+        "init_params": "kmeans",
+        "max_iter": 100,
+        "n_components": 3,
+        "n_init": 10,
+        "random_state": 42,
+        "reg_covar": 1e-06,
+        "tol": 0.001
+      },
+      "spherical": {
+        "covariance_type": "spherical",
+        "init_params": "kmeans",
+        "max_iter": 100,
+        "n_components": 3,
+        "n_init": 10,
+        "random_state": 42,
+        "reg_covar": 1e-06,
+        "tol": 0.001
+      }
+    },
+    "HDBSCAN (get_params)": {
+      "algorithm": "auto",
+      "allow_single_cluster": false,
+      "alpha": 1.0,
+      "cluster_selection_epsilon": 0.0,
+      "cluster_selection_method": "eom",
+      "copy": false,
+      "leaf_size": 40,
+      "max_cluster_size": null,
+      "metric": "euclidean",
+      "metric_params": null,
+      "min_cluster_size": 140,
+      "min_samples": 22,
+      "n_jobs": null,
+      "store_centers": null
+    },
+    "K-Means": {
+      "n_clusters": "k",
+      "n_init": 10,
+      "random_state": 42,
+      "init": "k-means++",
+      "max_iter": 300,
+      "tol": 0.0001
+    },
+    "Ward": {
+      "linkage": "ward",
+      "metric": "euclidean"
+    },
+    "DBSCAN awal": {
+      "min_samples": 22,
+      "eps": "lutut kurva k-distance"
+    }
+  },
+  "konfigurasi_terpilih_M2": {
+    "Kandidat 4a: GMM tied (k=2)": {
+      "kelas": "GMMTerkendala",
+      "kwargs": {
+        "k": 2,
+        "covariance_type": "tied"
+      }
+    },
+    "Kandidat 4b: GMM diag (k=2)": {
+      "kelas": "GMMTerkendala",
+      "kwargs": {
+        "k": 2,
+        "covariance_type": "diag"
+      }
+    },
+    "Kandidat 4c: GMM spherical (k=2)": {
+      "kelas": "GMMTerkendala",
+      "kwargs": {
+        "k": 2,
+        "covariance_type": "spherical"
+      }
+    }
+  },
+  "konfigurasi_analisis_saja": {
+    "Kandidat 5: HDBSCAN (acuan T1; analisis saja)": {
+      "kelas": "HDBSCANKandidat",
+      "kwargs": {
+        "min_cluster_size": 140,
+        "min_samples": 22,
+        "metode": "eom"
+      }
+    }
+  },
+  "FULL_SEMUA_K": false,
+  "hipotesis": {
+    "H1": "dikuatkan sebagian",
+    "H2": "dikuatkan",
+    "H3": "ditolak"
+  }
+}

@@ -1,0 +1,7 @@
+Tahap,Model & Representasi,Dim,Params,Silhouette CV,Davies-Bouldin,% sil < 0,ARI sub,Catatan Utama
+Milestone 1 (UTS),Baseline: K-Means (k=3) @ 11 Fitur Original,11,33,0.155 ± 0.008,2.101 ± 0.063,10.52,0.934,"Acuan awal; 11 fitur masih mengandung multikolinearitas (VIF maks 3,67)"
+Milestone 2 (P09),K-Means (k=2) @ 11 Fitur Original,11,22,0.202 ± 0.007,1.891 ± 0.044,4.06,0.975,Unggul di seluruh 5/5 fold vs k=3; struktur biner lebih terpisah
+Milestone 2 (P09),Kandidat 4b: GMM diag (k=2) @ 11 Fitur Original,11,45,0.183 ± 0.022,2.099 ± 0.113,15.16,0.901,"Probabilistik terbaik M2, namun %sil<0 tinggi & varians antar-fold lebih besar"
+Milestone 3 (P10),Baseline: K-Means (k=3) @ Exp C (7 Fitur Terpilih),7,21,0.194 ± 0.009,1.683 ± 0.054,5.07,0.98,"Naik +0,039 (5/5 fold) vs 11D; lulus 4/4 syarat; pembanding 3 segmen"
+Milestone 3 (P10),Kandidat 4b: GMM diag (k=2) @ Exp C (7 Fitur Terpilih),7,29,0.187 ± 0.024,2.105 ± 0.140,20.15,0.961,"Lebih ringkas & stabil, namun tetap kalah jauh dari K-Means (k=2)"
+Milestone 3 (P10) [BEST],K-Means (k=2) @ Exp C (7 Fitur Terpilih),7,14,0.230 ± 0.008,1.713 ± 0.043,3.39,0.971,Previous Best Model (acuan wajib Experiment A M4); paling ringkas & stabil

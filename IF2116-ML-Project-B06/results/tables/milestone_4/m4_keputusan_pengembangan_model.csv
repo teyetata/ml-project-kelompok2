@@ -1,0 +1,19 @@
+Grup,Model,Representasi,Dim,Params (vs A),ΔSil (fold+),ΔSil_7D (fold+),ΔDB,Δ%sil<0,ARI sub,"Syarat (a,b,c,d)",Keputusan
+Exp B1: Rep Baru + KM,K-Means (k=2),Rep B1: PCA Ortogonal (>=80%),5.0,10 (vs 14),+0.019 (5/5),+0.000 (3/5),-0.126,-0.9,0.965,"0,1,1,1","Naik tipis / setara stabil (belum melampaui ambang +0,02)"
+Exp B1: Rep Baru + KM,K-Means (k=3),Rep B1: PCA Ortogonal (>=80%),5.0,15 (vs 21),+0.022 (5/5),-0.000 (1/5),-0.126,-1.3,0.976,"1,1,1,1",Meningkat konsisten (mengungguli Exp A)
+Exp B1: Rep Baru + KM,K-Means (k=2),Rep B2: L2-Normalized (Cosine),7.0,14 (vs 14),-0.014 (0/5),-0.024 (0/5),+0.109,-1.9,0.985,"0,0,0,1",Tidak mengungguli Exp A (hasil negatif valid)
+Exp B1: Rep Baru + KM,K-Means (k=3),Rep B2: L2-Normalized (Cosine),7.0,21 (vs 21),+0.016 (5/5),-0.015 (0/5),-0.028,-2.3,0.967,"0,1,1,1",Setara pada ruang 7D & stabil (alternatif sebanding)
+Exp B1: Rep Baru + KM,K-Means (k=2),Rep B3: NMF Factors (4D),4.0,8 (vs 14),+0.146 (4/5),-0.067 (0/5),-0.649,-2.4,0.99,"0,1,1,1",Tidak mengungguli Exp A (hasil negatif valid)
+Exp B1: Rep Baru + KM,K-Means (k=3),Rep B3: NMF Factors (4D),4.0,12 (vs 21),+0.144 (5/5),-0.060 (0/5),-0.632,-1.7,0.941,"0,1,1,1",Tidak mengungguli Exp A (hasil negatif valid)
+Exp B2: Model Baru @ 7D,Bisecting K-Means (k=2),Rep A: Selected 7D (M3),7.0,14 (vs 14),+0.000 (1/5),+0.000 (1/5),-0.001,+0.0,0.969,"0,0,1,1","Naik tipis / setara stabil (belum melampaui ambang +0,02)"
+Exp B2: Model Baru @ 7D,Bisecting K-Means (k=3),Rep A: Selected 7D (M3),7.0,21 (vs 21),-0.016 (0/5),-0.016 (0/5),+0.027,+5.2,0.96,"0,0,0,1",Setara pada ruang 7D & stabil (alternatif sebanding)
+Exp B2: Model Baru @ 7D,BIRCH (k=2),Rep A: Selected 7D (M3),7.0,12288 (vs 14),-0.026 (1/5),-0.026 (1/5),+0.115,+7.2,0.448,"0,0,0,0",Tidak mengungguli Exp A (hasil negatif valid)
+Exp B2: Model Baru @ 7D,BIRCH (k=3),Rep A: Selected 7D (M3),7.0,12295 (vs 21),-0.044 (0/5),-0.044 (0/5),+0.292,+9.5,0.335,"0,0,0,0",Tidak mengungguli Exp A (hasil negatif valid)
+Exp B2: Model Baru @ 7D,Bayesian GMM diag (k=2),Rep A: Selected 7D (M3),7.0,32 (vs 14),-0.066 (0/5),-0.066 (0/5),+0.429,+23.2,0.961,"0,0,0,1",Tidak mengungguli Exp A (hasil negatif valid)
+Exp B2: Model Baru @ 7D,Bayesian GMM diag (k=3),Rep A: Selected 7D (M3),7.0,48 (vs 21),-0.072 (0/5),-0.072 (0/5),+0.487,+34.1,0.786,"0,0,0,0",Tidak mengungguli Exp A (hasil negatif valid)
+Exp C: Model+Rep Terbaik,Bisecting K-Means (k=2),Rep B1: PCA Ortogonal (>=80%),5.0,10 (vs 14),+0.019 (5/5),+0.000 (3/5),-0.125,-0.8,0.967,"0,1,1,1","Naik tipis / setara stabil (belum melampaui ambang +0,02)"
+Exp C: Model+Rep Terbaik,Bisecting K-Means (k=3),Rep B1: PCA Ortogonal (>=80%),5.0,15 (vs 21),+0.006 (4/5),-0.016 (0/5),-0.100,+4.0,0.958,"0,0,1,1",Setara pada ruang 7D & stabil (alternatif sebanding)
+Exp C: Model+Rep Terbaik,BIRCH (k=2),Rep B1: PCA Ortogonal (>=80%),5.0,6516 (vs 14),+0.014 (4/5),-0.002 (3/5),-0.214,+6.1,0.335,"0,0,1,0",Tidak mengungguli Exp A (hasil negatif valid)
+Exp C: Model+Rep Terbaik,BIRCH (k=3),Rep B1: PCA Ortogonal (>=80%),5.0,6521 (vs 21),-0.047 (0/5),-0.060 (0/5),+0.214,+12.0,0.42,"0,0,0,0",Tidak mengungguli Exp A (hasil negatif valid)
+Exp C: Model+Rep Terbaik,Bayesian GMM diag (k=2),Rep B1: PCA Ortogonal (>=80%),5.0,24 (vs 14),-0.150 (0/5),-0.164 (0/5),+0.136,+38.8,0.956,"0,0,0,1",Tidak mengungguli Exp A (hasil negatif valid)
+Exp C: Model+Rep Terbaik,Bayesian GMM diag (k=3),Rep B1: PCA Ortogonal (>=80%),5.0,36 (vs 21),-0.157 (0/5),-0.172 (0/5),+0.250,+38.3,0.914,"0,0,0,1",Tidak mengungguli Exp A (hasil negatif valid)

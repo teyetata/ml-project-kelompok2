@@ -1,0 +1,9 @@
+ID,Eksperimen,Konfigurasi,Seed,Hasil,Keluaran,Waktu
+EXP-35,Gerbang reproduksi,8 konfigurasi finalis,42,36/36 angka acuan cocok,m5_1_reproduksi.csv,2026-12-26 14:01:06
+EXP-36,E1 Error Distribution + uji dugaan,8 konfigurasi; 20 data acuan,42; 4000-4019,Kota bermasalah 87-1373 per konfigurasi,m5_2_*.csv,2026-12-26 14:01:50
+EXP-37,E2 Segment Analysis,8 konfigurasi x 7 kelompok segmen,42,"44 baris segmen sulit, 51 tidak stabil",m5_3_*.csv,2026-12-26 14:01:50
+EXP-38,E3 Threshold and Decision Sensitivity,"margin, posterior, k, winsorizing, PCA",42,ARI terendah winsorizing/PCA 0.748,m5_4_*.csv,2026-12-26 14:01:54
+EXP-39,E4 Diagnostic Curve,8 konfigurasi,42,"Gambar silhouette, margin/posterior, PC1, PCA 2D",gambar/m5_5_*.png,2026-12-26 14:02:04
+EXP-40,E5 Learning Curve,5 ukuran x 5 fold x 10 ulangan,3000-3009,ARI rata-rata pada 100% data fold: 0.839-0.979,m5_6_*.csv,2026-12-26 14:05:45
+EXP-41,E6 Robustness and Stability,"noise, LORO, imputasi, ekstrem, ablasi",42; noise 2000-2019,ARI ablasi terendah 0.294,m5_7_*.csv,2026-12-26 14:07:24
+EXP-42,Ringkasan uji dugaan,"aturan Bab I, Tabel 1.6",42,Status per finalis dan k,m5_8_uji_dugaan.csv,2026-12-26 14:07:24

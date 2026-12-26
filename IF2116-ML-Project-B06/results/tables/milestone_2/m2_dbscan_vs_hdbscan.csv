@@ -1,0 +1,6 @@
+,DBSCAN (Milestone 1),HDBSCAN (Milestone 2)
+jumlah konfigurasi,16.0,18.0
+dengan >= 2 cluster di tiap fold,4.0,0.0
+memenuhi semua syarat,0.0,0.0
+% noise terendah,2.2028985507246377,100.0
+% noise tertinggi,72.81159420289855,100.0

@@ -1,0 +1,10 @@
+Model,Kondisi Fitur,Fold 1,Fold 2,Fold 3,Fold 4,Fold 5,Rata-rata,Std
+Baseline: K-Means (k=3),Exp B: Engineered (15),0.008,-0.003,0.002,0.006,0.01,0.005,0.005
+Baseline: K-Means (k=3),Exp C: Selected (dari 11),0.044,0.037,0.036,0.036,0.043,0.039,0.004
+Baseline: K-Means (k=3),Exp D: Eng + Selected (15),0.03,0.02,0.036,0.036,0.036,0.032,0.007
+K-Means (k=2),Exp B: Engineered (15),-0.003,-0.0,-0.002,-0.001,0.004,-0.001,0.003
+K-Means (k=2),Exp C: Selected (dari 11),0.02,0.027,0.037,0.031,0.028,0.029,0.006
+K-Means (k=2),Exp D: Eng + Selected (15),0.009,-0.012,-0.004,0.024,0.008,0.005,0.014
+Kandidat 4b: GMM diag (k=2),Exp B: Engineered (15),-0.008,-0.01,-0.011,-0.042,-0.049,-0.024,0.02
+Kandidat 4b: GMM diag (k=2),Exp C: Selected (dari 11),0.025,0.024,-0.003,-0.009,-0.016,0.005,0.019
+Kandidat 4b: GMM diag (k=2),Exp D: Eng + Selected (15),-0.011,-0.006,-0.04,0.006,-0.044,-0.019,0.022

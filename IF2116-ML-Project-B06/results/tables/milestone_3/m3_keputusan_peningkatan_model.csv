@@ -1,0 +1,10 @@
+Model,Kondisi Fitur,n_fitur (vs 11),Params (vs A),ΔSil (fold+),ΔDB,Δ%sil<0,Δ1-NN,ARI sub,"Syarat (a,b,c,d)",Keputusan
+Baseline: K-Means (k=3),Exp B: Engineered (15),15.0 (vs 11),45 (vs 33),+0.005 (4/5),+0.010,+0.2,+0.007,0.936,"0,0,1,1",Tidak mengungguli Exp A
+Baseline: K-Means (k=3),Exp C: Selected (dari 11),7.0 (vs 11),21 (vs 33),+0.039 (5/5),-0.419,-5.4,+0.040,0.98,"1,1,1,1",Meningkat konsisten (layak menggantikan Exp A)
+Baseline: K-Means (k=3),Exp D: Eng + Selected (15),8.0 (vs 11),24 (vs 33),+0.032 (5/5),-0.261,-5.2,+0.034,0.931,"1,1,1,1",Meningkat konsisten (layak menggantikan Exp A)
+K-Means (k=2),Exp B: Engineered (15),15.0 (vs 11),30 (vs 22),-0.001 (1/5),+0.021,+0.6,+0.000,0.973,"0,0,1,1",Tidak mengungguli Exp A
+K-Means (k=2),Exp C: Selected (dari 11),7.0 (vs 11),14 (vs 22),+0.029 (5/5),-0.178,-0.7,+0.031,0.971,"1,1,1,1",Meningkat konsisten (layak menggantikan Exp A)
+K-Means (k=2),Exp D: Eng + Selected (15),8.0 (vs 11),16 (vs 22),+0.005 (3/5),-0.018,+3.2,+0.006,0.986,"0,0,1,1","Lebih ringkas & naik tipis (<0,02 atau <5/5 fold)"
+Kandidat 4b: GMM diag (k=2),Exp B: Engineered (15),15.0 (vs 11),61 (vs 45),-0.024 (0/5),+0.146,+9.0,-0.020,0.89,"0,0,0,1",Tidak mengungguli Exp A
+Kandidat 4b: GMM diag (k=2),Exp C: Selected (dari 11),7.0 (vs 11),29 (vs 45),+0.005 (2/5),+0.006,+5.0,+0.008,0.961,"0,0,1,1","Lebih ringkas & naik tipis (<0,02 atau <5/5 fold)"
+Kandidat 4b: GMM diag (k=2),Exp D: Eng + Selected (15),8.0 (vs 11),33 (vs 45),-0.019 (1/5),-0.032,+9.0,-0.014,0.923,"0,0,0,1","Setara performa, lebih sederhana (fitur berkurang)"

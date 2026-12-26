@@ -1,0 +1,8 @@
+Model,Fold 1,Fold 2,Fold 3,Fold 4,Fold 5,Rata-rata,Standar deviasi
+K-Means (k=2),-0.180,-0.239,-0.166,-0.228,-0.239,-0.211,+0.035
+GMM full (k=2),+0.583,+0.506,+0.622,+0.598,+0.462,+0.554,+0.067
+Ward (k=2),-0.406,-0.358,-0.386,+0.345,-0.462,-0.253,+0.337
+Kandidat 4a: GMM tied (k=2),-0.298,+0.461,+0.281,+0.747,-0.404,+0.157,+0.494
+Kandidat 4b: GMM diag (k=2),-0.045,+0.156,+0.065,-0.053,-0.137,-0.003,+0.114
+Kandidat 4c: GMM spherical (k=2),-0.100,+0.147,+0.254,+0.090,+0.030,+0.084,+0.132
+Kandidat 5: HDBSCAN (acuan T1; analisis saja),tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi

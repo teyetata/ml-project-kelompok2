@@ -1,0 +1,5 @@
+Kondisi Fitur,Dimensi (d),VIF maks (train),Param K-Means (k=3),Param K-Means (k=2),Param GMM diag (k=2)
+Exp A: Original,11,3.67,33,22,45
+Exp B: Engineered,15,65.25,45,30,61
+Exp C: Selected,7,2.5,21,14,29
+Exp D: Eng + Selected,8,2.08,24,16,33
