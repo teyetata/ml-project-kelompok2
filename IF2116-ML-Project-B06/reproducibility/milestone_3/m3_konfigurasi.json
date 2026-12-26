@@ -1,0 +1,120 @@
+{
+  "milestone": "Milestone 3 (Pertemuan 10) — Feature Analysis, Feature Engineering, and Feature Selection",
+  "versi_pustaka": {
+    "python": "3.12.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "seaborn": "0.13.2"
+  },
+  "data": {
+    "baris_mentah": 4341,
+    "baris_bersih": 4313,
+    "n_train": 3450,
+    "n_test_tidak_dipakai": 863,
+    "split_beku": "baseline_split_istat.csv (run_ML.zip)",
+    "fold_beku": "baseline_folds_istat.csv (run_ML.zip)"
+  },
+  "fitur": {
+    "Exp A (Original)": [
+      "tc",
+      "cres",
+      "csor",
+      "msw_pc",
+      "sor",
+      "organic",
+      "paper",
+      "glass",
+      "plastic",
+      "metal",
+      "other"
+    ],
+    "Exp B (Engineered)": [
+      "tc",
+      "cres",
+      "csor",
+      "msw_pc",
+      "sor",
+      "organic",
+      "paper",
+      "glass",
+      "plastic",
+      "metal",
+      "other",
+      "csor_share",
+      "cost_per_kg",
+      "overhead_ratio",
+      "dry_recyclable_share"
+    ],
+    "fitur_engineered_baru": [
+      "csor_share",
+      "cost_per_kg",
+      "overhead_ratio",
+      "dry_recyclable_share"
+    ],
+    "Exp C (Selected, data latih)": [
+      "tc",
+      "msw_pc",
+      "sor",
+      "organic",
+      "paper",
+      "glass",
+      "other"
+    ],
+    "Exp D (Eng + Selected, data latih)": [
+      "csor",
+      "msw_pc",
+      "sor",
+      "paper",
+      "metal",
+      "other",
+      "cost_per_kg",
+      "overhead_ratio"
+    ]
+  },
+  "parameter_seleksi": {
+    "var_thresh_minmax": 0.01,
+    "corr_thresh_C": 0.55,
+    "corr_thresh_D": 0.6,
+    "top_k_C": 7,
+    "top_k_D": 8,
+    "n_repeats_permutation": 30
+  },
+  "model_kandidat_P10": {
+    "Baseline: K-Means (k=3)": {
+      "kelas": "KMeansKontrol",
+      "params": {
+        "k": 3
+      }
+    },
+    "K-Means (k=2)": {
+      "kelas": "KMeansKontrol",
+      "params": {
+        "k": 2
+      }
+    },
+    "Kandidat 4b: GMM diag (k=2)": {
+      "kelas": "GMMTerkendala",
+      "params": {
+        "k": 2,
+        "covariance_type": "diag"
+      }
+    }
+  },
+  "aturan_keputusan": {
+    "ambang_selisih_silhouette": 0.02,
+    "ambang_ARI_subsampel": 0.8,
+    "syarat_ukuran_min_persen": 5.0
+  },
+  "konfigurasi_terbaik_stabil": {
+    "model": "K-Means (k=2)",
+    "kondisi_fitur": "Exp C: Selected (dari 11)",
+    "n_fitur": 7.0,
+    "n_params": 14,
+    "silhouette_cv": 0.2304,
+    "davies_bouldin_cv": 1.7127,
+    "ari_subsampel": 0.971
+  }
+}

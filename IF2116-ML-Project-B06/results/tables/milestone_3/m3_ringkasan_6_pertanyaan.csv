@@ -1,0 +1,7 @@
+Pertanyaan Evaluasi (Tugas 6 M3),Bukti Kuantitatif,Ringkasan Jawaban
+1. Apakah feature engineering meningkatkan performa?,Exp B vs A rata-rata ΔSil=-0.007 (1/3 model naik); H4=ditolak,Belum meningkatkan performa secara langsung tanpa seleksi fitur
+2. Apakah feature selection memberikan manfaat?,"Exp C vs A rata-rata ΔSil=+0.024; Exp D vs A rata-rata ΔSil=+0.006; VIF maks 11->3.67 menjadi C=2.50, D=2.08","Ya, mereduksi multikolinearitas/dimensi dan meningkatkan/menjaga performa"
+3. Apakah jumlah fitur berkurang?,"Exp A=11.0, Exp B=15.0, Exp C=7.0, Exp D=8.0",Ya: Exp C (7.0 fitur) dan Exp D (8.0 fitur) lebih ringkas dari Exp A (11.0 fitur)
+4. Apakah perubahan fitur menghasilkan model lebih sederhana?,"Rata-rata parameter bebas lintas 3 model: Exp A=33.3 -> Exp C=21.3, Exp D=24.3","Ya, dimensi & jumlah parameter bebas berkurang nyata pada Exp C dan Exp D"
+5. Apakah performa meningkat secara konsisten?,"3/9 kombinasi memenuhi seluruh 4 syarat (a,b,c,d); terbaik: K-Means (k=2) @ Exp C: Selected (dari 11) (ΔSil=+0.029, 5/5 fold, ARI=0.971)","Ya, konsisten pada konfigurasi yang memenuhi 4 syarat"
+6. Konfigurasi fitur mana yang layak untuk tahap berikutnya?,"Terbaik stabil: K-Means (k=2) pada Exp C: Selected (dari 11) (n_fitur=7.0, Params=14, Sil CV=0.230, DB=1.713)",Dipilih Exp C: Selected (dari 11) dengan K-Means (k=2) untuk tahap lanjutan

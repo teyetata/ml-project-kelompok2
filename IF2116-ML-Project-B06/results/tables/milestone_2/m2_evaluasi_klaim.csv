@@ -1,0 +1,5 @@
+konfigurasi,acuan,k,(a) Δ silhouette rata-rata,(a) fold positif,(a),(b) Δ Davies-Bouldin,(b) Δ % sil<0,(b),(c) Δ silhouette 1-NN,(c),(d) % cluster terkecil,(d) ARI subsampel,(d),klaim,Δ silhouette vs baseline k=3 (deskriptif; tanpa klaim bila k berbeda)
+Kandidat 4a: GMM tied (k=2),K-Means (k=2),2.0,-0.05793616276095852,2/5,tidak,0.36806447539607734,11.043478260869566,tidak,-0.04773944819600329,tidak,19.536231884057973,0.635076392769444,tidak,TIDAK lebih baik terhadap K-Means (k=2),-0.011474709514820214
+Kandidat 4b: GMM diag (k=2),K-Means (k=2),2.0,-0.019319286852427935,0/5,tidak,0.20804664787267035,11.10144927536232,tidak,-0.015222843107152467,tidak,40.0,0.9011451503812025,ya,"KOMPROMI (syarat tidak terpenuhi: a, b, c) terhadap K-Means (k=2)",0.027142166393710365
+Kandidat 4c: GMM spherical (k=2),K-Means (k=2),2.0,-0.06346390221357882,1/5,tidak,0.29472911497130094,26.49275362318841,tidak,-0.051818708147516046,tidak,38.231884057971016,0.9705232475564692,ya,"KOMPROMI (syarat tidak terpenuhi: a, b, c) terhadap K-Means (k=2)",-0.01700244896744052
+Kandidat 5: HDBSCAN (acuan T1; analisis saja),-,,,,,,,,,,,,,tidak dinilai (analisis saja; tidak memenuhi kelayakan),

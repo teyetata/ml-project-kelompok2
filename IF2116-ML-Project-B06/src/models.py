@@ -196,3 +196,194 @@ MODEL_K = {"K-Means": KMeansKontrol, "GMM": GMMKandidat, "Agglomerative (Ward)":
 
 # Model dengan inisialisasi acak (dipakai pada pemeriksaan stabilitas seed, 7.9)
 SEED_MODEL = (KMeansKontrol, GMMKandidat)
+
+
+# ===========================================================================
+# Milestone 2-5 (notebooks/06_advanced_experiments.ipynb)
+# ---------------------------------------------------------------------------
+# Isi dipindahkan dari sel notebook tanpa mengubah logikanya.
+# ===========================================================================
+
+import warnings
+
+from sklearn.cluster import HDBSCAN, Birch, BisectingKMeans
+from sklearn.decomposition import PCA
+from sklearn.mixture import BayesianGaussianMixture
+
+# Konstanta bawaan kelas, sama dengan nilai di notebook (ditetapkan sebelum eksekusi)
+MAX_ITER_BAWAAN = 100
+HDB_ACUAN = {"min_cluster_size": 140, "min_samples": 22, "metode": "eom"}
+BIRCH_REL_THRESH_M4 = 0.20
+BIRCH_BRANCHING_M4 = 50
+BGMM_N_INIT_M4 = 5
+BGMM_MAX_ITER_M4 = 300
+FITUR11 = ["tc", "cres", "csor", "msw_pc", "sor", "organic", "paper", "glass", "plastic", "metal", "other"]
+FITUR7 = ["tc", "msw_pc", "sor", "organic", "paper", "glass", "other"]
+FINALIS = {"F1": dict(nama="K-Means, 11 fitur (M1)", jenis="kmeans", fitur=FITUR11, pca=None),
+           "F2": dict(nama="GMM diag, 11 fitur (M2)", jenis="gmm", fitur=FITUR11, pca=None),
+           "F3": dict(nama="K-Means, 7 fitur (M3)", jenis="kmeans", fitur=FITUR7, pca=None),
+           "F4": dict(nama="K-Means, PCA dari 7 fitur (M4)", jenis="kmeans", fitur=FITUR7, pca=0.80)}
+
+
+def buat_gmm_diag(k: int, n_init: int = N_INIT, random_state: int = SEED) -> GaussianMixture:
+    """GMM kovarians diagonal (finalis F2), belum di-fit."""
+    return GaussianMixture(n_components=k, covariance_type="diag", n_init=n_init, random_state=random_state)
+
+
+class GMMTerkendala:
+    """Kandidat 4. covariance_type: 'tied', 'diag', 'spherical' (dan 'full' untuk pembanding pada k yang sama).
+    Parameter lain disamakan dengan GMM full Milestone 1."""
+    def __init__(self, k=None, covariance_type="tied", seed=None, max_iter=MAX_ITER_BAWAAN):
+        self.k = K_BASELINE if k is None else k
+        self.covariance_type = covariance_type
+        self.seed = SEED if seed is None else seed
+        self.max_iter = max_iter
+    def fit(self, X):
+        self.model = GaussianMixture(n_components=self.k, covariance_type=self.covariance_type, n_init=N_INIT,
+                                     max_iter=self.max_iter, random_state=self.seed).fit(np.asarray(X))
+        self.labels_ = self.model.predict(np.asarray(X))
+        return self
+    def predict(self, X):
+        return self.model.predict(np.asarray(X))
+    def predict_proba(self, X):
+        return self.model.predict_proba(np.asarray(X))
+    def ekstra(self, X_latih, X_val):
+        X_latih, X_val = np.asarray(X_latih), np.asarray(X_val)
+        p = self.model.predict_proba(X_val).max(axis=1)
+        return {"BIC (latih, per sampel)": self.model.bic(X_latih) / len(X_latih),
+                "log-likelihood validasi (per sampel)": self.model.score(X_val),
+                "konvergen (EM)": float(self.model.converged_),
+                "iterasi EM": float(self.model.n_iter_),
+                "posterior maks (median)": float(np.median(p)),
+                "posterior maks (P10)": float(np.percentile(p, 10))}
+
+
+class HDBSCANKandidat:
+    """Kandidat 5. Parameter bawaan kecuali min_cluster_size, min_samples, dan cluster_selection_method.
+    Titik baru: label titik latih terdekat (1-NN), termasuk noise (-1). Deterministik."""
+    def __init__(self, min_cluster_size=None, min_samples=None, metode="eom"):
+        self.min_cluster_size = HDB_ACUAN["min_cluster_size"] if min_cluster_size is None else min_cluster_size
+        self.min_samples = HDB_ACUAN["min_samples"] if min_samples is None else min_samples
+        self.metode = metode
+    def fit(self, X):
+        X = np.asarray(X)
+        self.model = HDBSCAN(min_cluster_size=self.min_cluster_size, min_samples=self.min_samples,
+                             cluster_selection_method=self.metode, metric="euclidean",
+                             cluster_selection_epsilon=0.0, allow_single_cluster=False).fit(X)
+        self.labels_ = np.asarray(self.model.labels_)
+        self.nn_ = NearestNeighbors(n_neighbors=1).fit(X)
+        return self
+    def predict(self, X):
+        _, idx = self.nn_.kneighbors(np.asarray(X))
+        return self.labels_[idx[:, 0]]
+    def ekstra(self, X_latih, X_val):
+        lab = self.predict(X_val)
+        ok = len(np.unique(lab)) >= 2
+        return {"silhouette (noise = kelompok sendiri)": silhouette_score(np.asarray(X_val), lab) if ok else np.nan}
+
+
+# ======================= 2) Tiga Kelas Model Clustering Lanjutan (P11) =======================
+class BisectingKMeansKandidat:
+    '''Model Lanjutan 1: Bisecting K-Means (divisive hierarchical-centroid clustering).'''
+    def __init__(self, k=2, seed=None, n_init=N_INIT):
+        self.k = k
+        self.seed = SEED if seed is None else seed
+        self.n_init = n_init
+    def fit(self, X):
+        X = np.asarray(X, dtype=float)
+        self.model = BisectingKMeans(
+            n_clusters=self.k, n_init=self.n_init, bisecting_strategy="biggest_inertia", random_state=self.seed
+        ).fit(X)
+        self.labels_ = np.asarray(self.model.labels_)
+        return self
+    def predict(self, X):
+        return np.asarray(self.model.predict(np.asarray(X, dtype=float)))
+
+
+class BirchKandidat:
+    '''Model Lanjutan 2: BIRCH (CF-Tree Hierarchical Clustering) dengan threshold adaptif skala data latih
+    dan pengaman otomatis anti-kolaps agar jumlah subcluster selalu >= k pada ruang bernorma kecil (L2/NMF).'''
+    def __init__(self, k=2, rel_threshold=BIRCH_REL_THRESH_M4, branching_factor=BIRCH_BRANCHING_M4):
+        self.k = k
+        self.rel_threshold = rel_threshold
+        self.branching_factor = branching_factor
+    def fit(self, X):
+        X = np.asarray(X, dtype=float)
+        med_r = float(np.median(np.linalg.norm(X - X.mean(axis=0), axis=1)))
+        thr = float(np.clip(self.rel_threshold * med_r, 0.005, 0.80))
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for _ in range(4):
+                mdl = Birch(n_clusters=self.k, threshold=thr, branching_factor=self.branching_factor).fit(X)
+                if len(mdl.subcluster_centers_) >= self.k and len(np.unique(mdl.labels_)) >= self.k:
+                    break
+                thr *= 0.5
+        self.threshold_ = thr
+        self.model = mdl
+        self.labels_ = np.asarray(self.model.labels_)
+        self.n_subclusters_ = int(len(self.model.subcluster_centers_))
+        return self
+    def predict(self, X):
+        return np.asarray(self.model.predict(np.asarray(X, dtype=float)))
+
+
+class BayesianGMMKandidat:
+    '''Model Lanjutan 3: Variational Bayesian GMM (covariance_type='diag', Dirichlet Process prior).'''
+    def __init__(self, k=2, covariance_type="diag", seed=None, n_init=BGMM_N_INIT_M4, max_iter=BGMM_MAX_ITER_M4):
+        self.k = k
+        self.covariance_type = covariance_type
+        self.seed = SEED if seed is None else seed
+        self.n_init = n_init
+        self.max_iter = max_iter
+    def fit(self, X):
+        X = np.asarray(X, dtype=float)
+        self.model = BayesianGaussianMixture(
+            n_components=self.k,
+            covariance_type=self.covariance_type,
+            weight_concentration_prior_type="dirichlet_process",
+            weight_concentration_prior=1.0,
+            n_init=self.n_init,
+            max_iter=self.max_iter,
+            random_state=self.seed,
+        ).fit(X)
+        self.labels_ = np.asarray(self.model.predict(X))
+        return self
+    def predict(self, X):
+        return np.asarray(self.model.predict(np.asarray(X, dtype=float)))
+    def predict_proba(self, X):
+        return self.model.predict_proba(np.asarray(X, dtype=float))
+    def ekstra(self, X_latih, X_val):
+        X_val = np.asarray(X_val, dtype=float)
+        p = self.model.predict_proba(X_val).max(axis=1)
+        return {
+            "log-likelihood validasi (per sampel)": float(self.model.score(X_val)),
+            "konvergen (VI)": float(self.model.converged_),
+            "iterasi VI": float(self.model.n_iter_),
+            "posterior maks (median)": float(np.median(p)),
+            "posterior maks (P10)": float(np.percentile(p, 10)),
+            "bobot komponen min": float(self.model.weights_.min()),
+        }
+
+
+class Finalis:
+    def __init__(self, kode, k, fitur=None, pca=None):
+        s = FINALIS[kode]
+        self.kode, self.k, self.jenis = kode, k, s["jenis"]
+        self.fitur = list(fitur or s["fitur"])
+        self.n_pca = s["pca"] if pca is None else pca
+    def ruang(self, Z11):
+        X = np.asarray(Z11[self.fitur], dtype=float)
+        return X if self.pca is None else self.pca.transform(X)
+    def fit(self, Z11):
+        X = np.asarray(Z11[self.fitur], dtype=float)
+        self.pca = None if self.n_pca is None else PCA(n_components=self.n_pca, svd_solver="full", random_state=SEED).fit(X)
+        X = self.ruang(Z11)
+        if self.jenis == "kmeans":
+            self.m = KMeans(n_clusters=self.k, n_init=N_INIT, random_state=SEED).fit(X)
+        else:
+            self.m = GaussianMixture(n_components=self.k, covariance_type="diag", n_init=N_INIT, random_state=SEED).fit(X)
+        return self
+    def label(self, Z11):
+        return self.m.predict(self.ruang(Z11))
+    def pusat(self):
+        return self.m.cluster_centers_ if self.jenis == "kmeans" else self.m.means_

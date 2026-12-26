@@ -1,0 +1,9 @@
+Model,Silhouette ↑,% silhouette < 0 ↓,Davies-Bouldin ↓,Rasio B/W ↑,SSE per sampel ↓ (*),Jumlah cluster,% noise
+Baseline: K-Means (k=3),0.155 ± 0.008,10.522 ± 1.327,2.101 ± 0.063,0.371 ± 0.018,8.061 ± 0.254,3,0.0
+K-Means (k=2),0.202 ± 0.007,4.058 ± 1.390,1.891 ± 0.044,0.237 ± 0.015,8.918 ± 0.293,2,0.0
+GMM full (k=2),0.121 ± 0.008,28.290 ± 0.627,2.656 ± 0.053,0.126 ± 0.004,9.785 ± 0.403,2,0.0
+Ward (k=2),0.178 ± 0.031,13.014 ± 3.416,1.848 ± 0.348,0.151 ± 0.018,9.576 ± 0.418,2,0.0
+Kandidat 4a: GMM tied (k=2),0.144 ± 0.068,15.101 ± 7.683,2.259 ± 0.500,0.117 ± 0.043,9.876 ± 0.540,2,0.0
+Kandidat 4b: GMM diag (k=2),0.183 ± 0.022,15.159 ± 8.521,2.099 ± 0.113,0.204 ± 0.024,9.165 ± 0.469,2,0.0
+Kandidat 4c: GMM spherical (k=2),0.138 ± 0.044,30.551 ± 12.586,2.186 ± 0.161,0.169 ± 0.040,9.435 ± 0.400,2,0.0
+Kandidat 5: HDBSCAN (acuan T1; analisis saja),tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,tidak terdefinisi,0,100.0

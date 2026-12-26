@@ -1,0 +1,8 @@
+kelompok,IDENTIK,SAMA PADA PEMBULATAN LAPORAN,BEDA,total
+Baseline K-Means k=3,19,25,0,44
+GMM full k=2,10,25,0,35
+K-Means k=2,10,25,0,35
+Kandidat 1 GMM full k=3,10,25,0,35
+Kandidat 2 Ward k=3,10,25,0,35
+Kandidat 3 DBSCAN awal,2,0,0,2
+Ward k=2,10,25,0,35

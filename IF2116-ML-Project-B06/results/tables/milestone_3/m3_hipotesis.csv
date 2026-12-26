@@ -1,0 +1,4 @@
+,verdik,bukti
+H4,ditolak,Baseline: K-Means (k=3): ΔSil +0.005 (4/5 fold); K-Means (k=2): ΔSil -0.001 (1/5 fold); Kandidat 4b: GMM diag (k=2): ΔSil -0.024 (0/5 fold)
+H5,dikuatkan,"Baseline: K-Means (k=3) [Exp C]: n=7.0, ΔSil +0.039 (5/5), ARI 0.980; Baseline: K-Means (k=3) [Exp D]: n=8.0, ΔSil +0.032 (5/5), ARI 0.931; K-Means (k=2) [Exp C]: n=7.0, ΔSil +0.029 (5/5), ARI 0.971; K-Means (k=2) [Exp D]: n=8.0, ΔSil +0.005 (3/5), ARI 0.986; Kandidat 4b: GMM diag (k=2) [Exp C]: n=7.0, ΔSil +0.005 (2/5), ARI 0.961; Kandidat 4b: GMM diag (k=2) [Exp D]: n=8.0, ΔSil -0.019 (1/5), ARI 0.923"
+H6,dikuatkan sebagian,"ARI penuh vs tanpa imputasi organic: KM3=0.923, KM2=0.843, GMM diag k=2=0.923"

@@ -1,0 +1,6 @@
+fold,n_latih,n_validasi,silhouette,% sampel silhouette < 0,davies_bouldin,calinski_harabasz,SSE per sampel,rasio antar/dalam (B/W),% cluster terkecil,% noise,n_cluster,silhouette (fold latih),silhouette (noise = kelompok sendiri),eps
+0,2760,690,,,,,,,,100.0,0,,,
+1,2760,690,,,,,,,,100.0,0,,,
+2,2760,690,,,,,,,,100.0,0,,,
+3,2760,690,,,,,,,,100.0,0,,,
+4,2760,690,,,,,,,,100.0,0,,,

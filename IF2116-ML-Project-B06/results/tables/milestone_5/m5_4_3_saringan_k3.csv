@@ -1,0 +1,5 @@
+finalis,klaster_tambahan,tetangga,fitur_beda,median_cres_tambahan,median_cres_tetangga,median_csor_tambahan,median_csor_tetangga,pct_ukuran,geo_dinilai,geo_lolos,geo_kosong_tambahan,syarat_beda,syarat_ukuran_stabil,syarat_wilayah,status_wilayah,lebih_informatif
+F1,2,0,"msw_pc, metal, other",42.09000015258789,28.994999885559082,55.86999893188477,47.08500099182129,28.782608695652172,3,2,104,True,True,True,dapat dinilai,True
+F2,2,0,"cres, other",44.15999984741211,26.60000038146973,53.93999862670898,48.54999923706055,48.46376811594203,2,2,131,True,True,True,dapat dinilai,True
+F3,2,0,"msw_pc, glass, other",42.02000045776367,31.36000061035156,49.55500030517578,48.41999816894531,25.855072463768114,3,3,98,True,True,True,dapat dinilai,True
+F4,2,0,"msw_pc, glass, other",41.90500068664551,31.3799991607666,49.52000045776367,48.41999816894531,25.681159420289855,3,3,96,True,True,True,dapat dinilai,True

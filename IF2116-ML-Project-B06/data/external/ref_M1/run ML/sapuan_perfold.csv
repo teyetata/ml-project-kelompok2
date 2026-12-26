@@ -1,0 +1,21 @@
+Model,Fold 1,Fold 2,Fold 3,Fold 4,Fold 5,Rata-rata,Standar deviasi,Metrik
+Baseline: K-Means (k=3),0.166,0.153,0.157,0.155,0.145,0.155,0.008,Silhouette ↑
+K-Means (k=2),0.211,0.202,0.203,0.202,0.191,0.202,0.007,Silhouette ↑
+GMM (k=2),0.128,0.116,0.131,0.113,0.115,0.121,0.008,Silhouette ↑
+Agglomerative (Ward) (k=2),0.189,0.172,0.221,0.136,0.174,0.178,0.031,Silhouette ↑
+Baseline: K-Means (k=3),11.594,8.696,9.710,11.884,10.725,10.522,1.327,% silhouette < 0 ↓
+K-Means (k=2),2.754,5.362,5.652,2.754,3.768,4.058,1.390,% silhouette < 0 ↓
+GMM (k=2),28.116,28.406,29.130,28.406,27.391,28.290,0.627,% silhouette < 0 ↓
+Agglomerative (Ward) (k=2),14.783,13.768,6.957,14.928,14.638,13.014,3.416,% silhouette < 0 ↓
+Baseline: K-Means (k=3),2.012,2.109,2.082,2.118,2.186,2.101,0.063,Davies-Bouldin ↓
+K-Means (k=2),1.832,1.870,1.916,1.889,1.947,1.891,0.044,Davies-Bouldin ↓
+GMM (k=2),2.595,2.615,2.704,2.716,2.648,2.656,0.053,Davies-Bouldin ↓
+Agglomerative (Ward) (k=2),1.606,1.751,1.696,2.463,1.725,1.848,0.348,Davies-Bouldin ↓
+Baseline: K-Means (k=3),0.396,0.376,0.366,0.371,0.346,0.371,0.018,Rasio B/W ↑
+K-Means (k=2),0.250,0.254,0.223,0.233,0.224,0.237,0.015,Rasio B/W ↑
+GMM (k=2),0.132,0.128,0.124,0.122,0.127,0.126,0.004,Rasio B/W ↑
+Agglomerative (Ward) (k=2),0.151,0.154,0.179,0.136,0.135,0.151,0.018,Rasio B/W ↑
+Baseline: K-Means (k=3),8.295,8.341,7.911,8.012,7.746,8.061,0.254,SSE per sampel ↓ (*)
+K-Means (k=2),9.239,9.136,8.830,8.897,8.487,8.918,0.293,SSE per sampel ↓ (*)
+GMM (k=2),10.185,10.134,9.609,9.789,9.206,9.785,0.403,SSE per sampel ↓ (*)
+Agglomerative (Ward) (k=2),10.010,9.932,9.157,9.656,9.127,9.576,0.418,SSE per sampel ↓ (*)

@@ -1,0 +1,6 @@
+Model,Fold 1,Fold 2,Fold 3,Fold 4,Fold 5,Rata-rata,Standar deviasi
+Kandidat 1: GMM,-0.075,-0.081,-0.080,-0.076,-0.066,-0.075,+0.006
+Kandidat 2: Agglomerative (Ward),-0.076,-0.063,-0.049,-0.056,-0.071,-0.063,+0.011
+Kandidat 4a: GMM tied (k=3),-0.071,-0.067,-0.048,-0.048,-0.047,-0.056,+0.012
+Kandidat 4b: GMM diag (k=3),-0.046,-0.054,-0.049,-0.045,-0.044,-0.048,+0.004
+Kandidat 4c: GMM spherical (k=3),-0.050,-0.071,-0.032,-0.046,-0.043,-0.048,+0.014

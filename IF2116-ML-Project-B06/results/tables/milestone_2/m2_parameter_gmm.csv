@@ -1,0 +1,5 @@
+,covariance_type,init_params,max_iter,n_components,n_init,random_state,reg_covar,tol
+full,full,kmeans,100,3,10,42,1e-06,0.001
+tied,tied,kmeans,100,3,10,42,1e-06,0.001
+diag,diag,kmeans,100,3,10,42,1e-06,0.001
+spherical,spherical,kmeans,100,3,10,42,1e-06,0.001
