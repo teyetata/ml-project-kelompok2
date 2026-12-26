@@ -1,0 +1,6 @@
+jenis,min,max
+data latih penuh,7,7
+fold CV,7,7
+keluarkan region,7,7
+subsampel,7,7
+tanpa imputasi,7,7

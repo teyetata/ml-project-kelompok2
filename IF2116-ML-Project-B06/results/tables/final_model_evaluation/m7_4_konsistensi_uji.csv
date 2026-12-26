@@ -1,0 +1,4 @@
+pemeriksaan,nilai,batas,lulus
+Selisih silhouette uji vs CV,0.01576503560885914,<= 0.02,True
+Selisih proporsi klaster terbesar (poin),0.00910205383982543,<= 5.0,True
+Klaster terkecil pada uji (%),34.29895712630359,>= 5.0,True

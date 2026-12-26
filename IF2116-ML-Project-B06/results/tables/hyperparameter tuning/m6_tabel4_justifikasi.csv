@@ -1,0 +1,6 @@
+Pertimbangan,Hasil dan alasan
+Performa,sil11 0.202; DB 1.889; sil<0 4.0%
+Stabilitas,STD 0.007; ARI subsampel 0.973; LORO min 0.867; tanpa imputasi 0.844
+Kompleksitas,22 parameter; K-Means
+Efisiensi,waktu latih rata-rata 0.034 detik per fold
+Kesesuaian dengan tujuan proyek,representasi 11 fitur; struktur biaya ikut membentuk klaster

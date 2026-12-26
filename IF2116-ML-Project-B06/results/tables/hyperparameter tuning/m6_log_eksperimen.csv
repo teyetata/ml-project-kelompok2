@@ -1,0 +1,6 @@
+ID,Eksperimen,Konfigurasi,Seed,Hasil,Keluaran,Waktu
+EXP-43,Gerbang reproduksi,"F1-F4, k=2 dan 3",42,32/32 cocok,m6_1_reproduksi.csv,2026-12-25 10:38:25
+EXP-44,Grid Search,240 konfigurasi x 5 fold,42,sil11 maks 0.213,m6_2_ringkasan_240.csv,2026-12-25 10:47:47
+EXP-45,Saringan kestabilan turun bertahap,223 konfigurasi diuji; 20 subsampel; leave-one-region-out,42,3/30 kelompok lolos,m6_4_saringan.csv; m6_4_semua_diperiksa.csv,2026-12-25 12:01:07
+EXP-46,Pemilihan model,aturan keputusan_M6.md bagian 5,42,K-Means 11 fitur k=2 (terpilih menurut aturan),m6_5_kandidat_seri.csv,2026-12-25 12:01:07
+EXP-47,Profil klaster,model final dan baseline k=3,42,"median satuan asli, centroid z, AMI",m6_6_*.csv,2026-12-25 12:01:10

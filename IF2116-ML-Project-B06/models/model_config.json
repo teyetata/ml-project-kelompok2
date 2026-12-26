@@ -1,1 +1,82 @@
-{}
+{
+  "project": "Klasterisasi kotamadya Italia: profil pengelolaan sampah",
+  "task": "clustering (unsupervised)",
+  "seed": 42,
+  "data": {
+    "path": "data/public_data_waste_fee.csv",
+    "index_column": "istat",
+    "sha256": "544b67fbd369d90615bb5ab1185dd081fbd6ab17f9c118cb1c313b6d77d83554",
+    "n_rows_after_cleaning": 4313
+  },
+  "cleaning": {
+    "region_rename": {"piemonte": "Piemonte"},
+    "region_impute_merge": {"Valle_d'Aosta": "Piemonte"},
+    "geo_recode": {"1.5": 2},
+    "msw_so_multiply_1000": ["San Pietro in Amantea"],
+    "set_missing_roads_proads": ["Montenero Val Cocchiara"],
+    "drop_if_tc_minus_cres_csor_below": -1,
+    "drop_if_missing_composition_at_least": 3,
+    "composition_columns": ["organic", "metal", "other", "paper", "glass", "plastic"]
+  },
+  "split": {
+    "source_archive": "run_ML.zip",
+    "source_archive_sha256": "2ceecb134398c11604136f37efd496f3a00ebf0e080ed24db38cfd3c7b609bca",
+    "split_file": "baseline_split_istat.csv",
+    "fold_file": "baseline_folds_istat.csv",
+    "n_train": 3450,
+    "n_test": 863,
+    "n_folds": 5,
+    "stratify_by": "region_impute"
+  },
+  "input_columns": ["region", "province", "msw", "pop", "tc", "cres", "csor", "sor", "organic", "paper", "glass", "plastic", "metal", "other"],
+  "derived_features": {"msw_pc": "msw / pop"},
+  "features": ["tc", "cres", "csor", "msw_pc", "sor", "organic", "paper", "glass", "plastic", "metal", "other"],
+  "preprocessing": {
+    "fit_on": "train only (refit on the training folds during CV)",
+    "imputation": {
+      "strategy": "median",
+      "hierarchy": ["province", "region_impute", "national"],
+      "min_province_values": 5,
+      "columns": ["organic", "metal", "other", "paper", "glass", "plastic", "cres", "csor", "tc", "sor"]
+    },
+    "log1p_columns": ["tc", "cres", "csor", "msw_pc", "metal"],
+    "winsorizing_quantiles": [0.01, 0.99],
+    "scaler": "StandardScaler"
+  },
+  "model": {
+    "class": "sklearn.cluster.KMeans",
+    "params": {
+      "n_clusters": 2,
+      "init": "random",
+      "n_init": 10,
+      "max_iter": 300,
+      "tol": 0.0001,
+      "algorithm": "lloyd",
+      "random_state": 42
+    },
+    "label_order": "0 = klaster terbesar pada data latih"
+  },
+  "baseline": {
+    "class": "sklearn.cluster.KMeans",
+    "params": {"n_clusters": 3, "init": "k-means++", "n_init": 10, "random_state": 42}
+  },
+  "test_acceptance_criteria": {
+    "max_abs_diff_silhouette_test_vs_cv": 0.02,
+    "max_abs_diff_cluster_proportion_points": 5.0,
+    "min_cluster_percent": 5.0
+  },
+  "artifacts": {
+    "model": "models/model_final.joblib",
+    "model_sha256": "c2dd3df53ffffa7e5e59e9077ffea4b2f9cd8e7a6f331b614da4818e283e4076",
+    "model_card": "models/model_card.json",
+    "source_module": "src/model_sampah.py"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.6.0"
+  }
+}
