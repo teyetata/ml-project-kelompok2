@@ -1,0 +1,95 @@
+{
+  "project_id": "B06",
+  "experiment_group": "baseline",
+  "experiment_ids": ["EXP-01", "EXP-02", "EXP-03"],
+  "role": "frozen_baseline",
+  "model": {
+    "algorithm": "KMeans",
+    "library": "scikit-learn==1.6.1",
+    "params": {
+      "n_clusters": 3,
+      "init": "k-means++",
+      "n_init": 10,
+      "max_iter": 300,
+      "tol": 0.0001,
+      "algorithm": "lloyd",
+      "random_state": 42
+    },
+    "n_free_parameters": 33
+  },
+  "data": {
+    "n_raw": 4341,
+    "n_clean": 4313,
+    "n_train": 3450,
+    "n_test": 863,
+    "split_strategy": "stratified_holdout_80_20_by_region_impute",
+    "cv_strategy": "stratified_5_fold_frozen",
+    "seed": 42,
+    "features_11d": [
+      "tc", "cres", "csor", "msw_pc", "sor",
+      "organic", "paper", "glass", "plastic", "metal", "other"
+    ],
+    "log1p_features": ["tc", "cres", "csor", "msw_pc", "metal"],
+    "winsor_percentiles": [1, 99],
+    "scaling": "StandardScaler (z-score, fit on train/train-fold only)"
+  },
+  "metrics": {
+    "cv_5fold": {
+      "silhouette_mean": 0.155,
+      "silhouette_std": 0.008,
+      "pct_silhouette_neg_mean": 10.52,
+      "pct_silhouette_neg_std": 1.33,
+      "davies_bouldin_mean": 2.101,
+      "davies_bouldin_std": 0.063,
+      "bw_ratio_mean": 0.371,
+      "bw_ratio_std": 0.018,
+      "silhouette_1nn_mean": 0.142,
+      "silhouette_1nn_std": 0.008,
+      "min_cluster_pct_mean": 26.8,
+      "sil7_m6": 0.163
+    },
+    "train_in_sample": {
+      "n": 3450,
+      "silhouette": 0.154,
+      "pct_silhouette_neg": 10.81,
+      "davies_bouldin": 2.116,
+      "bw_ratio": 0.368,
+      "sse_per_sample": 8.038,
+      "cluster_sizes": [1460, 997, 993],
+      "min_cluster_pct": 28.78
+    },
+    "holdout_test_m7": {
+      "n": 863,
+      "silhouette": 0.160,
+      "pct_silhouette_neg": 10.43,
+      "davies_bouldin": 2.073,
+      "sse_per_sample": 7.991,
+      "min_cluster_pct": 28.62
+    },
+    "stability_and_robustness": {
+      "ari_seed_20_mean": 0.987,
+      "ari_seed_20_min": 0.957,
+      "ari_subsample_80_m1_mean": 0.934,
+      "ari_subsample_80_m1_min": 0.861,
+      "ari_subsample_80_m6_refit_mean": 0.927,
+      "ari_loro_sisa_min": 0.288,
+      "ari_loro_tahan_min": 0.604,
+      "ari_without_organic_imputation": 0.923,
+      "ari_without_35_extreme": 0.910,
+      "ari_ablation_min": 0.294,
+      "ablation_most_sensitive_feature": "other"
+    },
+    "external_ami_train": {
+      "geo": 0.185,
+      "region_impute": 0.170,
+      "d_fee": 0.070,
+      "sea": 0.065,
+      "urb_rev": 0.052,
+      "size_class": 0.044,
+      "flag_imputasi": 0.026,
+      "gap_flag": 0.010,
+      "isle": 0.005
+    }
+  },
+  "final_status": "benchmark_only_failed_loro_threshold_0.80"
+}
